@@ -1,0 +1,382 @@
+/* ============================================================
+   🎄 4. COUNTDOWN UNIT & DYNAMIC SLUG PAGES MODULE
+   Styling for /how-many-sleeps-*, /how-many-fridays-*, /100-days-*, etc.
+   ============================================================ */
+
+.ccp-page-container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* Breadcrumbs */
+.ccp-breadcrumb {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ccp-breadcrumb a {
+  color: var(--gold-400);
+}
+
+.ccp-breadcrumb-sep {
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0 0.25rem;
+}
+
+.ccp-breadcrumb [aria-current="page"] {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+/* Big Hero Focus Card */
+.ccp-focus-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, rgba(16, 56, 44, 0.82) 0%, rgba(55, 14, 28, 0.76) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  margin-bottom: 2rem;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ccp-focus-number {
+  font-family: var(--font-heading);
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  background: linear-gradient(180deg, #FFFFFF 15%, var(--gold-200) 65%, var(--gold-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 25px rgba(251, 191, 36, 0.35);
+  margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccp-focus-label {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  font-weight: 800;
+  color: #FFFFFF;
+  margin-bottom: 0.5rem;
+}
+
+.ccp-focus-date {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 1.25rem;
+}
+
+/* Mini Live Timer Badge */
+.ccp-mini-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: var(--r-full);
+  padding: 0.5rem 1.4rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.ccp-mini-unit {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+}
+
+.ccp-mini-unit span {
+  color: var(--gold-400);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SEO Narrative & Paragraphs */
+.ccp-seo-text {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-seo-text h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin: 1.5rem 0 0.6rem;
+}
+
+.ccp-seo-text h2:first-child {
+  margin-top: 0;
+}
+
+.ccp-seo-text p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.ccp-updated-stamp {
+  text-align: center;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+/* Dual Column Tables */
+.ccp-grid-tables {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Schedule List Card */
+.ccp-schedule-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-schedule-heading {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.ccp-schedule-intro {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.ccp-schedule-list-wrap {
+  max-height: 380px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+.ccp-schedule-list-wrap::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ccp-schedule-list-wrap::-webkit-scrollbar-thumb {
+  background: var(--gold-600);
+  border-radius: 3px;
+}
+
+.ccp-schedule-list {
+  list-style: none;
+  counter-reset: sched-counter;
+}
+
+.ccp-schedule-list li {
+  counter-increment: sched-counter;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.ccp-schedule-list li::before {
+  content: counter(sched-counter) ".";
+  color: var(--gold-400);
+  font-weight: 800;
+  min-width: 1.8rem;
+  text-align: right;
+  font-size: 0.85rem;
+}
+
+.ccp-schedule-list li:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--r-xs);
+}
+
+.ccp-schedule-list li:last-child {
+  border-bottom: none;
+}
+
+/* FAQ Accordion (Native Collapsible Details/Summary) */
+.ccp-faq-section {
+  margin: 2.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-faq-heading {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.ccp-faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.ccp-faq-item,
+details.ccp-faq-item {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-subtle);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: all var(--t-fast);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-faq-item:hover,
+details.ccp-faq-item:hover {
+  border-color: var(--gold-400);
+}
+
+.ccp-faq-question,
+summary.ccp-faq-question {
+  width: 100%;
+  padding: 1.1rem 1.4rem;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+summary.ccp-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+summary.ccp-faq-question:hover {
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.ccp-faq-icon {
+  color: var(--gold-400);
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform var(--t-fast);
+  display: inline-block;
+  line-height: 1;
+}
+
+details[open] .ccp-faq-icon {
+  transform: rotate(45deg);
+  color: var(--crimson-400);
+}
+
+.ccp-faq-answer {
+  padding: 0.25rem 1.4rem 1.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
+/* Interlink Related Pills */
+.ccp-interlinks {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin-top: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-interlinks-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.ccp-interlinks-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: center;
+  list-style: none;
+}
+
+.ccp-ilink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #F8FAFC;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all var(--t-fast);
+  white-space: nowrap;
+}
+
+.ccp-ilink:hover {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.2));
+  border-color: var(--gold-400);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.25);
+}
+
+.ccp-ilink strong {
+  color: var(--gold-400);
+}
+
+.ccp-ilink-active {
+  background: rgba(251, 191, 36, 0.25) !important;
+  border-color: var(--gold-400) !important;
+  color: var(--gold-200) !important;
+  cursor: default;
+}

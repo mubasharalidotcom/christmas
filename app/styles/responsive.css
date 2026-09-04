@@ -1,0 +1,426 @@
+/* ============================================================
+   🎄 8. MULTI-TIER RESPONSIVE ENGINE (ZERO CUT-OFF & ZERO OVERFLOW)
+   ============================================================ */
+
+/* --- Tier A: Large Desktops & 4K Displays (> 1200px) --- */
+@media (min-width: 1200px) {
+  .site-content, .site-main-countdown {
+    max-width: 1240px;
+    padding: 2rem 1.5rem;
+  }
+  .ccp-main-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 2rem;
+  }
+  .ccp-countdown-wrap {
+    padding: 2.5rem 2rem;
+  }
+  .ccp-panel {
+    padding: 1.75rem 2rem;
+  }
+  .ccp-heading {
+    font-size: 2.5rem;
+  }
+}
+
+/* --- Tier B: Standard Desktops & Laptops (992px - 1199px) --- */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .site-content, .site-main-countdown {
+    max-width: 1000px;
+    padding: 1.5rem 1rem;
+  }
+  .ccp-main-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+  .ccp-countdown-wrap {
+    padding: 2rem 1.25rem;
+  }
+  .ccp-heading {
+    font-size: 2.2rem;
+  }
+  .ccp-timer-unit {
+    min-width: 0;
+    padding: 0.8rem 0.4rem;
+  }
+}
+
+/* --- Tier C: Tablets & Small Laptops (768px - 991px) --- */
+@media (min-width: 768px) and (max-width: 991px) {
+  .site-content, .site-main-countdown {
+    padding: 1.25rem 1rem;
+  }
+  .ccp-main-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .ccp-countdown-wrap {
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  .ccp-extra-panels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+  .hdc-authority-receipt {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hdc-authority-milestone-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hdc-phase2-original-tool-grid,
+  .hdc-recipe-strategy-grid,
+  .explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- Tier D: Navigation Drawer (< 960px) --- */
+@media (max-width: 960px) {
+  .menu-toggle {
+    display: flex;
+  }
+  .main-navigation {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(6, 22, 17, 0.98);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+    padding: 1rem 1.25rem 1.5rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    z-index: 1000;
+  }
+  .main-navigation.toggled {
+    display: block;
+    animation: ccpSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .main-navigation ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+  .main-navigation a,
+  .nav-dropdown-trigger {
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  /* Mobile Accordion Submenu: COLLAPSED by default! */
+  .main-navigation .sub-menu {
+    position: static;
+    transform: none;
+    display: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    box-shadow: none;
+    border: 1px solid rgba(251, 191, 36, 0.15);
+    background: rgba(0, 0, 0, 0.3);
+    margin: 0.25rem 0 0.5rem 0.5rem;
+    border-radius: var(--r-sm);
+    padding: 0.4rem;
+    width: auto;
+    box-sizing: border-box;
+  }
+  .main-navigation .menu-item-has-children.dropdown-open .sub-menu,
+  .main-navigation .sub-menu.is-visible {
+    display: flex;
+    animation: ccpFadeIn 0.2s ease;
+  }
+  .main-navigation .sub-menu a {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.88rem;
+    justify-content: flex-start;
+  }
+}
+
+@keyframes ccpSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ccpFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Tier E: Phablets & Large Mobiles (481px - 767px) --- */
+@media (max-width: 767px) {
+  .site-header {
+    padding: 0.75rem 1rem;
+  }
+  .site-content, .site-main-countdown {
+    padding: 1rem 0.75rem;
+  }
+  .ccp-main-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin: 0.5rem auto 1.5rem;
+  }
+  .ccp-countdown-wrap {
+    padding: 1.75rem 1.1rem;
+    border-radius: var(--r-lg);
+  }
+  .ccp-heading {
+    font-size: 1.85rem;
+    margin-bottom: 1.25rem;
+  }
+  .ccp-timer {
+    gap: 0.45rem;
+  }
+  .ccp-timer-unit {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.75rem 0.35rem;
+  }
+  .ccp-timer-unit div span,
+  .ccp-val-days, .ccp-val-hours, .ccp-val-minutes, .ccp-val-seconds {
+    font-size: 1.8rem;
+  }
+  .ccp-extra-panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .ccp-panel {
+    padding: 1.35rem 1.1rem;
+  }
+  .hdc-authority-receipt {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .hdc-authority-milestone-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.65rem;
+  }
+  .hdc-phase2-original-tool-grid,
+  .hdc-recipe-strategy-grid,
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+  .hdc-authority-table-wrap,
+  .ccp-key-dates-table,
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+  }
+  .hdc-authority-answer,
+  .hdc-authority-milestones,
+  .hdc-authority-wording,
+  .hdc-phase2-original-compatibility,
+  .ccp-seo-text,
+  .ccp-schedule-section,
+  .page-content-wrapper,
+  .site-main {
+    padding: 1.25rem 1rem;
+    margin: 1.25rem auto;
+  }
+}
+
+/* --- Tier F: Small & Compact Phones (320px - 480px, e.g. iPhone SE, Galaxy S) --- */
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0.65rem 0.75rem;
+  }
+  .site-title-text {
+    font-size: 1.05rem;
+  }
+  .site-title-icon {
+    font-size: 1.25rem;
+  }
+  .site-content, .site-main-countdown {
+    padding: 0.75rem 0.5rem;
+  }
+  .ccp-countdown-wrap {
+    padding: 1.35rem 0.75rem;
+    border-radius: var(--r-md);
+  }
+  .ccp-heading {
+    font-size: 1.45rem;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+  .ccp-timer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .ccp-timer-unit {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0.6rem 0.2rem;
+    border-radius: 10px;
+  }
+  .ccp-timer-unit div span,
+  .ccp-val-days, .ccp-val-hours, .ccp-val-minutes, .ccp-val-seconds {
+    font-size: clamp(1.35rem, 5.5vw, 1.75rem);
+  }
+  .ccp-timer-unit label {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    margin-top: 0.25rem;
+  }
+  .ccp-timezone-note {
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+  .ccp-progress-light {
+    width: 12px;
+    height: 12px;
+  }
+  .ccp-fact-display {
+    padding: 0.85rem 0.75rem;
+  }
+  .ccp-fact-text {
+    font-size: 0.85rem;
+  }
+  .ccp-panel {
+    padding: 1.1rem 0.85rem;
+    border-radius: var(--r-md);
+  }
+  .ccp-panel-heading {
+    font-size: 1.15rem;
+    margin-bottom: 0.75rem;
+  }
+  .ccp-stats-list li, .ccp-weekday-list li {
+    padding: 0.55rem 0.35rem;
+    font-size: 0.88rem;
+  }
+  .ccp-stats-list span:first-child, .ccp-weekday-list span:first-child {
+    font-size: 1.05rem;
+  }
+  .hdc-authority-receipt {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .hdc-authority-milestone-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .hdc-authority-status {
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+  }
+  .ccp-ilink {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.82rem;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+  .ccp-interlinks-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.6rem !important;
+  }
+  .ccp-focus-number {
+    font-size: clamp(2rem, 9.5vw, 3.2rem) !important;
+    word-break: break-all !important;
+    line-height: 1.1 !important;
+  }
+  .entry-title, h1, .ccp-heading {
+    font-size: clamp(1.4rem, 5.5vw, 2rem) !important;
+    word-break: break-word !important;
+    line-height: 1.25 !important;
+  }
+  .site-footer {
+    padding: 2rem 1rem;
+    margin-top: 2.5rem;
+  }
+  .footer-links {
+    gap: 0.4rem 0.75rem;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+  }
+}
+
+/* --- Global Strict Mobile Zero-Overflow Rules (< 768px) --- */
+@media (max-width: 767px) {
+  html, body, #page, .site, .site-content, .site-main, .ccp-page-container, .page-content-wrapper {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  img, canvas, video, iframe {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  pre {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+    box-sizing: border-box !important;
+  }
+
+  .table-responsive,
+  .hdc-authority-table-wrap,
+  .hdc-phase2-table-wrap,
+  .entry-content table,
+  article table {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    box-sizing: border-box !important;
+  }
+
+  .explore-grid,
+  .hdc-authority-receipt,
+  .hdc-authority-milestone-grid,
+  .hdc-recipe-strategy-grid,
+  .hdc-phase2-original-tool-grid,
+  .hdc-authority-cards-grid,
+  .hdc-authority-grid-2,
+  .hdc-authority-grid-3,
+  .hdc-phase2-tool-grid {
+    grid-template-columns: 1fr !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  input, select, textarea {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}

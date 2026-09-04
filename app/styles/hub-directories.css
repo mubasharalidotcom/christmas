@@ -1,0 +1,277 @@
+/* ============================================================
+   🎄 7. HUB DIRECTORIES, RECIPES & GIFT GUIDES MODULE
+   Styling for /dates/, /planning/, /traditions/, /christmas-recipes-to-try,
+   /christmas-gift-planning-ideas, and WordPress Article Posts
+   ============================================================ */
+
+/* --- A. Explore & Directory Hub Grids --- */
+.explore-christmas-section {
+  width: 100%;
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.explore-christmas-section h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #FFFFFF;
+}
+
+.explore-grid,
+.hdc-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.explore-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: 1.6rem 1.35rem;
+  text-align: center;
+  transition: all var(--t-normal);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.explore-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--gold-400);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.explore-card a {
+  display: block;
+  text-decoration: none;
+  width: 100%;
+}
+
+.explore-card .card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.explore-card .card-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin-bottom: 0.4rem;
+}
+
+.explore-card .card-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.5;
+}
+
+/* --- B. Phase 2 Tools Grid --- */
+.hdc-phase2-original-compatibility {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin: 2.5rem auto;
+  max-width: 1100px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-phase2-original-tools-intro {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1.5rem;
+}
+
+.hdc-phase2-original-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-phase2-original-tool-grid article {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-lg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all var(--t-normal);
+  box-sizing: border-box;
+}
+
+.hdc-phase2-original-tool-grid article:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-400);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.hdc-phase2-original-tool-grid h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: #FFFFFF;
+}
+
+.hdc-phase2-original-tool-grid p {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 1.25rem;
+}
+
+.hdc-phase2-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, #BE123C 0%, #9F1239 50%, #881337 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  box-shadow: 0 6px 18px rgba(190, 18, 60, 0.3);
+  transition: all var(--t-fast);
+  text-decoration: none !important;
+}
+
+.hdc-phase2-card-link:hover {
+  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+}
+
+.hdc-phase2-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.92rem;
+}
+
+/* --- C. Recipes & Gift Ideas Cards --- */
+.hdc-recipe-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
+.hdc-recipe-strategy-grid > div,
+.hdc-gift-angle {
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  margin-bottom: 1.25rem;
+  box-sizing: border-box;
+}
+
+.hdc-gift-angle h3 {
+  color: var(--gold-200);
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.hdc-recipe-card {
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: var(--r-md);
+  margin: 1.25rem 0;
+  box-sizing: border-box;
+}
+
+.hdc-recipe-card h3 {
+  color: var(--gold-200);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --- D. Related Category Badges --- */
+.hdc-opt-related {
+  margin: 2.5rem 0 1rem;
+}
+
+.hdc-opt-related h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin-bottom: 1rem;
+}
+
+.hdc-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+}
+
+.hdc-related-list li {
+  margin: 0;
+}
+
+.hdc-related-list a {
+  display: inline-flex;
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-full);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  color: #F8FAFC;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all var(--t-fast);
+}
+
+.hdc-related-list a:hover {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.2));
+  border-color: var(--gold-400);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* --- E. Blog & Article Typography --- */
+.entry-title {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 900;
+  color: var(--gold-400);
+  margin-bottom: 0.5rem;
+}
+
+.entry-meta {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.5rem;
+}
+
+.post {
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 1.5rem;
+}
+
+.post:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}

@@ -1,0 +1,182 @@
+/* ============================================================
+   🎄 1. BASE DESIGN TOKENS, RESET & GLOBAL PROSE
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  /* Brand Festive Palette */
+  --bg-dark-base: #061913;
+  --bg-aurora-mesh: 
+    radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.32) 0%, transparent 42%),
+    radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 50% 65%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 20% 85%, rgba(14, 116, 144, 0.22) 0%, transparent 45%),
+    linear-gradient(140deg, #061e16 0%, #1e0914 38%, #08251e 72%, #140716 100%);
+
+  /* Gold Tones */
+  --gold-50: #FFFBEB;
+  --gold-100: #FEF3C7;
+  --gold-200: #FDE68A;
+  --gold-300: #FCD34D;
+  --gold-400: #FBBF24;
+  --gold-500: #F59E0B;
+  --gold-600: #D97706;
+
+  /* Emerald Tones */
+  --emerald-100: #D1FAE5;
+  --emerald-300: #6EE7B7;
+  --emerald-400: #34D399;
+  --emerald-500: #10B981;
+  --emerald-700: #047857;
+  --emerald-800: #065F46;
+  --emerald-900: #064E3B;
+
+  /* Crimson Tones */
+  --crimson-400: #FB7185;
+  --crimson-500: #F43F5E;
+  --crimson-600: #E11D48;
+  --crimson-700: #BE123C;
+  --crimson-800: #9F1239;
+  --crimson-900: #881337;
+
+  /* Glassmorphism Tokens */
+  --glass-bg: rgba(12, 38, 29, 0.78);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(251, 191, 36, 0.3);
+  --glass-border-subtle: rgba(255, 255, 255, 0.12);
+  --glass-shadow: 0 20px 55px rgba(0, 0, 0, 0.48);
+
+  /* Fonts */
+  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Border Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --r-full: 9999px;
+
+  /* Transitions */
+  --t-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --t-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset with Strict Zero-Overflow */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: break-word;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark-base);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body,
+.ccp-sitewide-background {
+  font-family: var(--font-body);
+  color: #F8FAFC;
+  line-height: 1.75;
+  background: var(--bg-aurora-mesh) !important;
+  background-attachment: fixed !important;
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+#page, .site {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--gold-400);
+  text-decoration: none;
+  transition: all var(--t-fast);
+}
+
+a:hover {
+  color: var(--gold-200);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin-bottom: 0.75rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+strong {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Accessibility */
+.screen-reader-text, .skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.skip-link:focus {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 1rem;
+  background: var(--crimson-600);
+  color: #fff;
+  z-index: 1000;
+}
+
+/* Snowfall Canvas */
+#ccp-snowfall-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ccp-snowfall-canvas {
+    display: none !important;
+  }
+}

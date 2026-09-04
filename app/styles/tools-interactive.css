@@ -1,0 +1,657 @@
+/* ============================================================
+   🎄 6. INTERACTIVE TOOLS & PRINTABLE UTILITIES MODULE
+   Styling for Image Maker, Budget Planner, School Break,
+   Shopping Days Calculator, and Kids Countdown Chains
+   ============================================================ */
+
+/* --- A. Common Tool Buttons & Inputs --- */
+.hdc-authority-button,
+.hdc-primary-button,
+.hdc-primary-link,
+.hdc-phase2-primary-button,
+.ccp-btn-primary,
+.wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  background: linear-gradient(135deg, #BE123C 0%, #9F1239 50%, #881337 100%) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  box-shadow: 0 6px 20px rgba(190, 18, 60, 0.35);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  text-decoration: none !important;
+}
+
+.hdc-authority-button:hover,
+.hdc-primary-button:hover,
+.hdc-primary-link:hover,
+.hdc-phase2-primary-button:hover,
+.ccp-btn-primary:hover,
+.wp-block-button__link:hover {
+  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(225, 29, 72, 0.45);
+  border-color: rgba(251, 191, 36, 0.75) !important;
+}
+
+.hdc-authority-button-secondary,
+.hdc-phase2-secondary-button,
+.ccp-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  cursor: pointer;
+  transition: all var(--t-fast);
+  text-decoration: none !important;
+}
+
+.hdc-authority-button-secondary:hover,
+.hdc-phase2-secondary-button:hover,
+.ccp-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  color: var(--gold-200) !important;
+  transform: translateY(-2px);
+}
+
+select, input[type="text"], input[type="number"], input[type="date"], input[type="time"], textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(8, 26, 20, 0.85);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--r-md);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  transition: all var(--t-fast);
+}
+
+select:focus, input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+  background: rgba(8, 26, 20, 0.95);
+}
+
+/* --- Interactive Tool Page Layouts --- */
+.hdc-phase2-tool-page {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.hdc-phase2-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hdc-phase2-breadcrumbs ol li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.5rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.hdc-phase2-breadcrumbs a {
+  color: var(--gold-300);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+.hdc-phase2-breadcrumbs a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.hdc-phase2-tool-intro {
+  background: linear-gradient(145deg, rgba(16, 56, 44, 0.85) 0%, rgba(55, 14, 28, 0.78) 100%);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 1rem;
+}
+
+.hdc-phase2-tool-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 50px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fbbf24;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.hdc-phase2-tool-intro h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 900;
+  color: #FFFFFF;
+  margin: 0.25rem 0 1rem;
+  letter-spacing: -0.01em;
+}
+
+.hdc-phase2-tool-intro p {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.hdc-phase2-tool-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-phase2-tool-section {
+  background: linear-gradient(180deg, rgba(16, 56, 44, 0.78) 0%, rgba(10, 38, 30, 0.85) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  box-shadow: var(--glass-shadow);
+  margin-bottom: 2rem;
+}
+
+.hdc-phase2-tool-panel h2,
+.hdc-phase2-tool-section h2 {
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  font-weight: 800;
+  color: var(--gold-200);
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.hdc-phase2-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  align-items: start;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .hdc-phase2-tool-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+  }
+}
+
+.hdc-phase2-control-card,
+.hdc-phase2-result-card {
+  background: linear-gradient(180deg, rgba(16, 56, 44, 0.8) 0%, rgba(10, 38, 30, 0.88) 100%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--glass-shadow);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .hdc-phase2-control-card,
+  .hdc-phase2-result-card {
+    padding: 1.25rem 1rem;
+    border-radius: var(--r-lg);
+  }
+}
+
+.hdc-phase2-result-card h3 {
+  color: var(--gold-300);
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.hdc-phase2-result-card p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.hdc-phase2-field {
+  margin-bottom: 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-phase2-field label {
+  display: block;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.45rem;
+  font-size: 0.92rem;
+}
+
+.hdc-phase2-tool-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .hdc-phase2-tool-actions {
+    flex-direction: column;
+  }
+  .hdc-phase2-tool-actions button {
+    width: 100% !important;
+    justify-content: center;
+  }
+}
+
+.hdc-phase2-status {
+  margin-top: 1rem;
+  padding: 0.85rem 1.15rem;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: var(--r-md);
+  color: #34d399;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.hdc-phase2-status:empty {
+  display: none;
+}
+
+/* --- Gift Planner Panel & Controls --- */
+.hdc-phase2-gift-panel {
+  background: linear-gradient(180deg, rgba(16, 56, 44, 0.8) 0%, rgba(10, 38, 30, 0.88) 100%) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--r-xl) !important;
+  padding: clamp(1.4rem, 3vw, 2.25rem) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+
+.hdc-phase2-gift-entry {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr auto;
+  gap: 1rem;
+  align-items: end;
+  margin-bottom: 1.5rem;
+  background: transparent;
+  padding: 0;
+  border: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .hdc-phase2-gift-entry {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem;
+    padding: 0;
+  }
+  .hdc-phase2-gift-entry button {
+    width: 100% !important;
+    margin-bottom: 0 !important;
+    justify-content: center;
+  }
+}
+
+.hdc-phase2-table-wrap {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border-radius: var(--r-md);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  box-sizing: border-box;
+  display: block;
+}
+
+.hdc-phase2-gift-table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hdc-phase2-gift-table th {
+  background: linear-gradient(180deg, rgba(16, 56, 44, 0.95) 0%, rgba(10, 38, 30, 0.95) 100%);
+  color: var(--gold-200);
+  font-weight: 800;
+  font-size: 0.92rem;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1.5px solid rgba(251, 191, 36, 0.3);
+}
+
+.hdc-phase2-gift-table td {
+  padding: 0.9rem 1.25rem;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hdc-phase2-gift-table tr:hover td {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hdc-phase2-gift-table tr.is-complete td {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.hdc-phase2-gift-table input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+.hdc-phase2-gift-table button {
+  padding: 0.35rem 0.85rem;
+  background: rgba(239, 68, 68, 0.25);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--t-fast);
+}
+
+.hdc-phase2-gift-table button:hover {
+  background: rgba(239, 68, 68, 0.5);
+  color: #FFFFFF;
+}
+
+.hdc-phase2-gift-table tfoot th,
+.hdc-phase2-gift-table tfoot td {
+  background: rgba(0, 0, 0, 0.6);
+  font-weight: 900;
+  color: var(--gold-300);
+  font-size: 1.1rem;
+  border-top: 2px solid rgba(251, 191, 36, 0.35);
+}
+
+.hdc-phase2-empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--r-md);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+/* --- Image Maker Canvas Preview --- */
+.hdc-phase2-canvas-card {
+  margin: 0;
+  text-align: center;
+}
+
+.hdc-phase2-canvas-card figcaption {
+  font-weight: 800;
+  color: var(--gold-300);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.hdc-phase2-canvas-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+  border-radius: var(--r-lg);
+  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
+}
+
+.hdc-phase2-canvas-shell canvas {
+  max-width: 100%;
+  height: auto;
+  max-height: 480px;
+  border-radius: var(--r-sm);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* --- FAQ Details Styling --- */
+.hdc-phase2-tool-faq details {
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  margin-bottom: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  transition: all var(--t-fast);
+}
+
+.hdc-phase2-tool-faq details[open] {
+  border-color: rgba(251, 191, 36, 0.4);
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hdc-phase2-tool-faq summary {
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+  font-size: 1.05rem;
+}
+
+.hdc-phase2-tool-faq details p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+/* --- B. Shopping Days Calculator --- */
+.hdc-shopping-weekdays {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: var(--r-md);
+  box-sizing: border-box;
+}
+
+.hdc-shopping-weekdays legend {
+  padding: 0 0.5rem;
+  font-weight: 800;
+  color: var(--gold-200);
+}
+
+.hdc-shopping-weekdays label,
+.hdc-shopping-today {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.hdc-shopping-weekdays input[type="checkbox"],
+.hdc-shopping-today input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--emerald-500);
+  cursor: pointer;
+}
+
+.hdc-shopping-exclusions {
+  margin: 1.25rem 0;
+}
+
+.hdc-shopping-exclusions span {
+  display: block;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.4rem;
+}
+
+.hdc-shopping-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: linear-gradient(145deg, rgba(16, 56, 44, 0.9) 0%, rgba(6, 30, 22, 0.95) 100%);
+  border: 1.5px solid var(--emerald-500);
+  border-radius: var(--r-md);
+  margin-top: 1.5rem;
+  box-sizing: border-box;
+}
+
+.hdc-shopping-result span {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hdc-shopping-result strong {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--gold-400);
+}
+
+.hdc-shopping-result small {
+  flex-basis: 100%;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.88rem;
+}
+
+/* --- C. Kids Printable Grids & Paper Chains --- */
+.hdc-paper-chain-grid,
+.hdc-december-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-paper-chain-grid > div,
+.hdc-december-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 85px;
+  padding: 0.75rem;
+  border: 2px dashed rgba(251, 191, 36, 0.5);
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.07);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hdc-paper-chain-grid strong,
+.hdc-december-grid strong {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--gold-200);
+}
+
+.hdc-paper-chain-grid span,
+.hdc-december-grid span {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.hdc-sleeps-fill {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-200);
+}
+
+.hdc-sleeps-fill span,
+.hdc-sleeps-list span {
+  display: inline-block;
+  min-width: 4rem;
+  border-bottom: 2px solid var(--gold-400);
+}
+
+.hdc-sleeps-list li {
+  margin: 0.75rem 0;
+  font-size: 1rem;
+}
+
+/* --- D. Standalone Canvas & Maker Tools --- */
+#tool-canvas {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  margin: 1.5rem auto;
+  display: block;
+}
+
+.hdc-maker-badge {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--r-full);
+  background: rgba(16, 185, 129, 0.2);
+  border: 1px solid var(--emerald-400);
+  color: var(--emerald-300);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-sm);
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  color: #A7F3D0;
+  line-height: 1.5;
+}

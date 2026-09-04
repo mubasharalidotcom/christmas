@@ -1,0 +1,519 @@
+/* ============================================================
+   🎄 5. AUTHORITY & PLANNING GUIDES MODULE
+   Styling for /why-is-christmas-on-december-25, /when-does-advent-start-*,
+   /christmas-savings-plan-*, /christmas-shopping-timeline-*, etc.
+   ============================================================ */
+
+.hdc-authority-page,
+.page-content-wrapper,
+.site-main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+.site-main {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  width: 100%;
+  box-sizing: border-box;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.site-main .page-content-wrapper {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Authority Answer Card */
+.hdc-authority-answer,
+.hdc-authority-milestones,
+.hdc-authority-wording,
+.hdc-authority-page > section,
+.hdc-authority-page-intro {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin: 1.75rem 0;
+  box-shadow: var(--glass-shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-authority-answer,
+.hdc-authority-page-intro {
+  border-top: 5px solid var(--emerald-500);
+}
+
+.hdc-authority-kicker {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--crimson-500);
+  margin-bottom: 0.5rem;
+}
+
+.hdc-authority-direct-answer {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.75;
+  color: #F8FAFC;
+  font-weight: 500;
+}
+
+.hdc-authority-live-sentence {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0.85rem 0;
+}
+
+/* 4-Metric Receipt Grid (Zero-Cut Auto-Fit) */
+.hdc-authority-receipt {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.85rem;
+  margin: 1.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-authority-receipt > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.9rem 1.1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid var(--gold-400);
+  border-radius: var(--r-sm);
+  box-sizing: border-box;
+}
+
+.hdc-authority-receipt span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.hdc-authority-receipt strong {
+  font-size: 1.1rem;
+  color: var(--gold-200);
+  font-weight: 800;
+}
+
+/* Status Bar */
+.hdc-authority-status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 1.1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-sm);
+  font-size: 0.92rem;
+  margin: 1.25rem 0;
+  box-sizing: border-box;
+}
+
+.hdc-authority-status-ok {
+  color: var(--emerald-400);
+  font-weight: 700;
+}
+
+.hdc-authority-method-link {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Milestone Cards */
+.hdc-authority-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin: 1.5rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.hdc-authority-milestone-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1.1rem 0.85rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.hdc-authority-milestone-grid strong {
+  font-size: 1.05rem;
+  color: var(--gold-400);
+}
+
+.hdc-authority-milestone-grid time {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Wording Definition List */
+.hdc-authority-wording dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.hdc-authority-wording dl > div {
+  padding: 1.1rem;
+  border-left: 4px solid var(--emerald-500);
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.hdc-authority-wording dt {
+  font-weight: 800;
+  color: var(--gold-200);
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.hdc-authority-wording dd {
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
+
+/* Authority Card Grid */
+.hdc-authority-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+  width: 100%;
+}
+
+.hdc-authority-card-grid > article {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  box-sizing: border-box;
+}
+
+/* Tables System */
+.hdc-authority-table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.5rem 0;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-md);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.ccp-home-card .hdc-authority-table-wrap,
+.hdc-authority-answer .hdc-authority-table-wrap,
+.hdc-phase2-tool-section .hdc-authority-table-wrap {
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(0, 0, 0, 0.2) !important;
+  box-shadow: none !important;
+}
+
+.hdc-authority-table-wrap table,
+.ccp-key-dates-table,
+.hdc-advent-table,
+.hdc-dates-table,
+.hdc-eve-table,
+.hdc-friday-table,
+.hdc-method-table,
+.hdc-months-table,
+.hdc-order-table,
+.hdc-pay-table,
+.hdc-savings-table,
+.hdc-shopping-table,
+.hdc-week-table,
+.hdc-weekday-table,
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.95rem;
+  box-sizing: border-box;
+}
+
+th {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--gold-200);
+  font-weight: 700;
+  text-align: left;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  white-space: nowrap;
+}
+
+td {
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+tr:hover td {
+  background: rgba(251, 191, 36, 0.06);
+}
+
+/* Authority FAQ Details */
+.hdc-authority-faq details {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  margin-bottom: 0.85rem;
+  transition: all var(--t-fast);
+}
+
+.hdc-authority-faq details:hover {
+  border-color: var(--gold-400);
+}
+
+.hdc-authority-faq summary {
+  padding: 1.1rem 1.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.hdc-authority-faq details p {
+  padding: 0 1.35rem 1.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.75;
+}
+
+/* --- Interactive Checklist & Bucket List UI --- */
+.hdc-bucket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.hdc-bucket-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1rem 1.2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  transition: all var(--t-fast);
+}
+.hdc-bucket-item:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--gold-400);
+}
+.hdc-bucket-item input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--emerald-500);
+  cursor: pointer;
+  margin-top: 0.2rem;
+}
+.hdc-bucket-item label {
+  color: #F8FAFC;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* --- Tiered Budget & Gift Cards --- */
+.hdc-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+.hdc-tier-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--r-lg);
+  position: relative;
+  transition: transform var(--t-fast);
+}
+.hdc-tier-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-400);
+}
+.hdc-tier-badge {
+  align-self: flex-start;
+  background: var(--gold-500);
+  color: #1a1a1a;
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 50px;
+  margin-bottom: 0.75rem;
+}
+.hdc-tier-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: #FFF;
+  margin-bottom: 0.5rem;
+}
+.hdc-tier-list {
+  margin: 0.75rem 0;
+  padding-left: 1.25rem;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* --- Recipe Card UI --- */
+.hdc-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+.hdc-recipe-card {
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.hdc-recipe-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--emerald-400);
+  font-weight: 800;
+}
+.hdc-recipe-meta {
+  font-size: 0.82rem;
+  color: var(--gold-300);
+  font-weight: 600;
+}
+
+/* --- Global Country & Tradition Showcase --- */
+.hdc-country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+}
+.hdc-country-card {
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--r-md);
+  border-left: 4px solid var(--gold-400);
+}
+.hdc-country-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #FFF;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Callout Highlight Card --- */
+.hdc-callout-card {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--r-md);
+  padding: 1.35rem 1.6rem;
+  margin: 1.5rem 0;
+}
+.hdc-callout-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  margin-bottom: 0.5rem;
+}
+
+/* --- Responsive Article Images System --- */
+.ccp-article-figure {
+  margin: 1.85rem 0;
+  width: 100%;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+.ccp-article-img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.ccp-article-figure:hover .ccp-article-img {
+  transform: scale(1.02);
+}
+
+.ccp-article-figure figcaption {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-style: italic;
+  background: rgba(6, 22, 17, 0.95);
+  border-top: 1px solid rgba(251, 191, 36, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  .ccp-article-figure {
+    margin: 1.25rem 0;
+    border-radius: var(--r-md);
+  }
+  .ccp-article-figure figcaption {
+    padding: 0.6rem 0.85rem;
+    font-size: 0.78rem;
+  }
+}
+

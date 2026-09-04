@@ -1,0 +1,385 @@
+/* ============================================================
+   🎄 3. HOMEPAGE HERO COUNTDOWN & SIDE PANELS MODULE
+   Zero-Cut Grid Layout with Metallic Digits & Velvet Side Panels
+   ============================================================ */
+
+.site-content, .site-main-countdown {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.entry-content-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Hero Container (Zero-Cut Responsive Grid) */
+.ccp-main-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0.5rem auto 1.5rem;
+  box-sizing: border-box;
+}
+
+/* Main Hero Box */
+.ccp-countdown-wrap {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, rgba(16, 56, 44, 0.78) 0%, rgba(55, 14, 28, 0.72) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: clamp(1.5rem, 4vw, 2.25rem) clamp(1rem, 3vw, 1.75rem);
+  text-align: center;
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.ccp-heading {
+  font-size: clamp(1.6rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  margin-bottom: 1.5rem;
+}
+
+/* Fluid Timer Units */
+.ccp-timer {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.5vw, 0.85rem);
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-timer-unit {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: var(--r-md);
+  padding: 0.85rem 0.35rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all var(--t-fast);
+  box-sizing: border-box;
+}
+
+.ccp-timer-unit:hover {
+  transform: translateY(-3px) scale(1.02);
+  border-color: rgba(251, 191, 36, 0.65);
+  box-shadow: 0 14px 32px rgba(251, 191, 36, 0.25);
+}
+
+.ccp-timer-unit div span,
+.ccp-val-days, .ccp-val-hours, .ccp-val-minutes, .ccp-val-seconds {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.8vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(180deg, #FFFFFF 15%, var(--gold-200) 65%, var(--gold-400) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccp-timer-unit label {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 0.4rem;
+}
+
+.ccp-timezone-note {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.75);
+  margin-top: 0.5rem;
+}
+
+/* Progress Lights */
+.ccp-progress-bar {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 1rem 0 0.5rem;
+}
+
+.ccp-progress-light {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.5s ease;
+}
+
+.ccp-progress-light.lit {
+  box-shadow: 0 0 12px 3px currentColor;
+}
+.ccp-progress-light.lit.red { color: var(--crimson-500); background: var(--crimson-500); }
+.ccp-progress-light.lit.green { color: var(--emerald-500); background: var(--emerald-500); }
+.ccp-progress-light.lit.gold { color: var(--gold-400); background: var(--gold-400); }
+.ccp-progress-light.lit.blue { color: #38bdf8; background: #38bdf8; }
+
+/* Fact Display */
+.ccp-fact-display {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(225, 29, 72, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: var(--r-md);
+  padding: 1.1rem 1.4rem;
+  margin-top: 1.25rem;
+  box-sizing: border-box;
+}
+
+.ccp-fact-icon {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.ccp-fact-text {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  line-height: 1.5;
+}
+
+.ccp-fact-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+
+/* Side Panels */
+.ccp-extra-panels {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-panel {
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: clamp(1.2rem, 3vw, 1.6rem);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Santa's Stats Panel (Wine Velvet Gradient) */
+.ccp-panel-parchment {
+  background: linear-gradient(145deg, rgba(82, 17, 37, 0.88) 0%, rgba(40, 8, 18, 0.92) 100%);
+  border: 1.5px solid rgba(244, 63, 94, 0.35);
+}
+
+.ccp-panel-parchment .ccp-panel-heading {
+  color: var(--gold-200);
+  border-bottom: 1px solid rgba(244, 63, 94, 0.3);
+}
+
+/* Weekdays Tracker Panel (Emerald Forest Gradient) */
+.ccp-panel-chalkboard {
+  background: linear-gradient(145deg, rgba(14, 58, 44, 0.88) 0%, rgba(5, 28, 20, 0.92) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.35);
+}
+
+.ccp-panel-chalkboard .ccp-panel-heading {
+  color: #A7F3D0;
+  border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.ccp-panel-heading {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  text-align: left;
+}
+
+.ccp-stats-list, .ccp-weekday-list {
+  list-style: none;
+}
+
+.ccp-stats-list li, .ccp-weekday-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.95rem;
+  transition: background var(--t-fast);
+}
+
+.ccp-stats-list li:last-child, .ccp-weekday-list li:last-child {
+  border-bottom: none;
+}
+
+.ccp-stats-list li:hover, .ccp-weekday-list li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+}
+
+.ccp-panel-parchment .ccp-stats-list span:first-child {
+  color: var(--gold-400);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccp-panel-chalkboard .ccp-weekday-list span:first-child {
+  color: #6EE7B7;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccp-unit-label {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.ccp-highlight, .is-complete {
+  background: rgba(251, 191, 36, 0.18) !important;
+  border-radius: 8px;
+}
+
+/* --- Homepage Structured SEO Cards & Content Sections --- */
+.ccp-home-seo {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-home-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  box-shadow: var(--glass-shadow);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-home-card h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+  font-weight: 800;
+  color: var(--gold-400);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ccp-home-card p {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 1rem;
+}
+
+.ccp-home-card p:last-child {
+  margin-bottom: 0;
+}
+
+/* 6-Card Multi-Unit Countdown Grid */
+.ccp-units-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ccp-unit-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+  border-radius: var(--r-md);
+  text-align: center;
+  transition: all var(--t-fast);
+  box-sizing: border-box;
+}
+
+.ccp-unit-box:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--gold-400);
+  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.2);
+}
+
+.ccp-unit-box strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold-200);
+  line-height: 1.1;
+  margin-bottom: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ccp-unit-box span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Dual Column Tables Grid for Desktop */
+.ccp-dual-tables-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+@media (min-width: 992px) {
+  .ccp-dual-tables-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+

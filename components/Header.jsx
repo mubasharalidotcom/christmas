@@ -1,0 +1,180 @@
+"use client";
+
+import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+
+export default function Header({ year = 2026 }) {
+  const pathname = usePathname() || "";
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navRef = useRef(null);
+
+  // Close menus on route change
+  useEffect(() => {
+    setMobileMenuOpen(false);
+    setDropdownOpen(false);
+  }, [pathname]);
+
+  // Handle click outside to close dropdown & mobile menu
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
+    function handleKeyDown(e) {
+      if (e.key === "Escape") {
+        setDropdownOpen(false);
+        setMobileMenuOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen((prev) => !prev);
+  };
+
+  const toggleDropdown = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDropdownOpen((prev) => !prev);
+  };
+
+  const isCountdownActive =
+    pathname.includes("how-many") ||
+    pathname.includes("countdown") ||
+    pathname.includes("sleeps") ||
+    pathname.includes("dates");
+
+  const countdownLinks = [
+    { href: `/how-many-sleeps-until-christmas-${year}/`, label: "Sleeps Countdown", icon: "😴" },
+    { href: `/how-many-weeks-until-christmas-${year}/`, label: "Weeks Countdown", icon: "📅" },
+    { href: `/how-many-hours-until-christmas-${year}/`, label: "Hours Countdown", icon: "⏰" },
+    { href: `/how-many-minutes-until-christmas-${year}/`, label: "Minutes Countdown", icon: "⏱️" },
+    { href: `/how-many-seconds-until-christmas-${year}/`, label: "Seconds Countdown", icon: "⚡" },
+    { href: `/how-many-mondays-until-christmas-${year}/`, label: "Mondays Until Christmas", icon: "💼" },
+    { href: `/how-many-fridays-until-christmas-${year}/`, label: "Fridays Until Christmas", icon: "🎉" },
+    { href: `/how-many-weekends-until-christmas-${year}/`, label: "Weekends Countdown", icon: "🏖️" },
+    { href: `/how-many-months-until-christmas-${year}/`, label: "Months Countdown", icon: "🗓️" },
+    { href: `/how-many-days-until-christmas-eve-${year}/`, label: "Christmas Eve Countdown", icon: "🎅" },
+    { href: "/dates/", label: "Key Holiday Dates Calendar", icon: "📆" },
+  ];
+
+  return (
+    <header id="masthead" className="site-header" ref={navRef}>
+      <div className="site-branding">
+        <a href="/" className="site-title-link" rel="home">
+          <span className="site-title-icon">🎄</span>
+          <span className="site-title-text">How many days until christmas</span>
+        </a>
+      </div>
+
+      <button
+        className={`menu-toggle ${mobileMenuOpen ? "active" : ""}`}
+        id="ccp-menu-toggle"
+        aria-controls="site-navigation"
+        aria-expanded={mobileMenuOpen}
+        onClick={toggleMobileMenu}
+        aria-label="Toggle Navigation Menu"
+        type="button"
+      >
+        <span className="menu-toggle-bar"></span>
+        <span className="menu-toggle-bar"></span>
+        <span className="menu-toggle-bar"></span>
+      </button>
+
+      <nav
+        id="site-navigation"
+        className={`main-navigation ${mobileMenuOpen ? "toggled" : ""}`}
+        aria-label="Primary Navigation"
+      >
+        <div className="menu-main-menu-container">
+          <ul id="primary-menu" className="menu">
+            <li className={`menu-item ${pathname === "/" ? "current-menu-item" : ""}`}>
+              <a href="/">Home</a>
+            </li>
+
+            <li
+              className={`menu-item menu-item-has-children ${
+                isCountdownActive ? "current-menu-ancestor" : ""
+              } ${dropdownOpen ? "dropdown-open" : ""}`}
+              onMouseEnter={() => {
+                if (typeof window !== "undefined" && window.innerWidth > 960) {
+                  setDropdownOpen(true);
+                }
+              }}
+              onMouseLeave={() => {
+                if (typeof window !== "undefined" && window.innerWidth > 960) {
+                  setDropdownOpen(false);
+                }
+              }}
+            >
+              <button
+                type="button"
+                className={`nav-dropdown-trigger ${dropdownOpen ? "active" : ""} ${
+                  isCountdownActive ? "active-ancestor" : ""
+                }`}
+                onClick={toggleDropdown}
+                aria-expanded={dropdownOpen}
+                aria-haspopup="true"
+              >
+                <span>Countdown</span>
+                <svg
+                  className={`nav-chevron ${dropdownOpen ? "rotated" : ""}`}
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              <ul className={`sub-menu ${dropdownOpen ? "is-visible" : ""}`} role="menu">
+                {countdownLinks.map((item) => {
+                  const isActive = pathname === item.href || pathname === item.href.replace(/\/$/, "");
+                  return (
+                    <li key={item.href} className={`menu-item ${isActive ? "current-menu-item" : ""}`} role="none">
+                      <a href={item.href} role="menuitem" onClick={() => { setMobileMenuOpen(false); setDropdownOpen(false); }}>
+                        <span className="nav-item-icon">{item.icon}</span>
+                        <span className="nav-item-text">{item.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </li>
+
+            <li className={`menu-item ${pathname.includes("tradition") ? "current-menu-item" : ""}`}>
+              <a href="/traditions/">Tradition &amp; Culture</a>
+            </li>
+
+            <li className={`menu-item ${pathname.includes("planning") ? "current-menu-item" : ""}`}>
+              <a href="/planning/">Planning &amp; Preparation</a>
+            </li>
+
+            <li className={`menu-item ${pathname.includes("christmas-budget-planner") ? "current-menu-item" : ""}`}>
+              <a href="/christmas-budget-planner/">Budget Planner</a>
+            </li>
+
+            <li className={`menu-item ${pathname.includes("contact") ? "current-menu-item" : ""}`}>
+              <a href="/contact/">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+  );
+}
