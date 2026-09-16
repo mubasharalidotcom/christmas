@@ -96,7 +96,7 @@
     background: rgba(6, 22, 17, 0.98);
     backdrop-filter: blur(25px);
     -webkit-backdrop-filter: blur(25px);
-    border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+    border-bottom: 2px solid rgba(217, 185, 104, 0.3);
     padding: 1rem 1.25rem 1.5rem;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.75);
     max-height: calc(100vh - 75px);
@@ -132,7 +132,7 @@
     visibility: visible;
     pointer-events: auto;
     box-shadow: none;
-    border: 1px solid rgba(251, 191, 36, 0.15);
+    border: 1px solid rgba(217, 185, 104, 0.15);
     background: rgba(0, 0, 0, 0.3);
     margin: 0.25rem 0 0.5rem 0.5rem;
     border-radius: var(--r-sm);
@@ -372,8 +372,16 @@
 
 /* --- Global Strict Mobile Zero-Overflow Rules (< 768px) --- */
 @media (max-width: 767px) {
-  html, body, #page, .site, .site-content, .site-main, .ccp-page-container, .page-content-wrapper {
+  html, .site-content, .site-main, .ccp-page-container, .page-content-wrapper {
     overflow-x: hidden !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* clip on sticky ancestors: hidden !important would re-break the
+     sticky strip/header on mobile */
+  body, #page, .site {
+    overflow-x: clip !important;
     max-width: 100vw !important;
     width: 100% !important;
     box-sizing: border-box !important;
@@ -422,5 +430,142 @@
   input, select, textarea {
     max-width: 100% !important;
     box-sizing: border-box !important;
+  }
+}
+
+/* ============================================================
+   MOBILE OVERFLOW SAFETY NET (2026-09)
+   html/body clip overflow-x, so any element wider than the
+   viewport gets silently cut on the right. These rules make
+   wide content scroll or wrap instead.
+   ============================================================ */
+@media (max-width: 767px) {
+  /* Table wrappers must never be stretched by their parents —
+     they scroll wide tables internally instead of clipping */
+  .hdc-authority-table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Grid/flex items default to min-width:auto, which lets a wide
+     table wrapper blow out its track; allow shrinking instead */
+  .ccp-page-container .ccp-home-card,
+  .ccp-page-container .hdc-authority-answer,
+  .ccp-page-container section {
+    min-width: 0;
+  }
+
+  /* Flex rows wrap instead of pushing content off-screen */
+  .hdc-bucket-item,
+  .hdc-country-header,
+  .ccp-schedule-list li,
+  .hdc-shopping-today,
+  .ccp-article-figure figcaption {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 400px) {
+  /* Very small devices: grids with 240px+ tracks collapse to
+     a single column so nothing is cut off at the right edge */
+  .hdc-tools-grid,
+  .hdc-phase2-original-tool-grid,
+  .hdc-recipe-strategy-grid,
+  .hdc-phase2-tool-grid,
+  .hdc-authority-wording dl,
+  .hdc-authority-card-grid,
+  .hdc-bucket-grid,
+  .hdc-tier-grid,
+  .hdc-recipe-grid,
+  .hdc-country-grid,
+  .hdc-authority-receipt {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   MOBILE SPACING COLLAPSE (2026-09) — "sab kuch beech mein
+   pichk raha hai" fix. At <=600px the stacked horizontal
+   padding (shell + container + card + item = ~45px/side) is
+   collapsed so content gets the full width. Every value here
+   only REDUCES the base/tablet padding, never increases it.
+   Budget at 360px: 6.4 + 5.6 + 13.6 = ~26px/side -> ~308px
+   content width (was ~270px).
+   ============================================================ */
+@media (max-width: 600px) {
+  /* Layer 1 — page shell */
+  .site-main {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+  .site-content,
+  .site-main-countdown {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  /* Layer 2 — content container (shell already provides gutter) */
+  .ccp-page-container {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+
+  /* Layer 3 — glass cards, hero, panels */
+  .hdc-authority-answer,
+  .hdc-authority-milestones,
+  .hdc-authority-wording,
+  .hdc-authority-page > section,
+  .hdc-authority-page-intro,
+  .ccp-interlinks,
+  .ccp-home-card {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+  .ccp-focus-card {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+  .ccp-panel {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+  .ccp-countdown-wrap {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  /* Inner items — FAQ, stat boxes, tier cards */
+  .ccp-faq-question,
+  summary.ccp-faq-question {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .ccp-faq-answer {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .hdc-tier-card {
+    padding: 0.8rem;
+  }
+  .hdc-authority-receipt > div {
+    padding: 0.6rem 0.65rem;
+  }
+
+  /* Homepage hub */
+  .hub-hero {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+  .hub-counter-card {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  /* Table cells — tighter so more columns fit before scroll */
+  th,
+  td {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
   }
 }

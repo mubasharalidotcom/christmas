@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/cron/
 
 Sitemap: https://howmanydayuntil.christmas/sitemap.xml

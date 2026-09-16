@@ -9,9 +9,20 @@ export default function CountdownClientSync() {
     const card = document.querySelector(".ccp-focus-card");
     if (!card) return;
 
-    // 2. Inject 4-box live timer if not already present
+    const path = window.location.pathname.toLowerCase();
+    // Page-type guards: the New Years page counts to Jan 1 (NOT Christmas),
+    // and the evergreen weeks-in-a-year page must never have its hero "52"
+    // overwritten by the weeks-until-Christmas value.
+    // NOTE: declared here (before the injection block) — the block below
+    // references isWeeksInYear, so these MUST be initialized first.
+    const isNewYears = path.includes("new-years");
+    const isWeeksInYear = path.includes("weeks-in-a-year");
+
+    // 2. Inject 4-box live timer if not already present.
+    //    Skipped on the evergreen weeks-in-a-year reference page (no
+    //    Christmas countdown belongs inside its hero card).
     let timerWrap = card.querySelector(".ccp-timer");
-    if (!timerWrap) {
+    if (!timerWrap && !isWeeksInYear) {
       timerWrap = document.createElement("div");
       timerWrap.className = "ccp-timer";
       timerWrap.style.cssText = "margin: 1.25rem auto 0.75rem; max-width: 480px;";
@@ -47,22 +58,96 @@ export default function CountdownClientSync() {
     if (!tzPill) {
       tzPill = document.createElement("div");
       tzPill.className = "ccp-tz-pill";
-      tzPill.style.cssText = "display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.35rem 0.95rem; border-radius: 50px; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); color: #34d399; font-size: 0.8rem; font-weight: 700; margin: 0.85rem auto 0; text-align: center;";
       card.appendChild(tzPill);
     }
 
-    const daysEl = timerWrap.querySelector(".ccp-val-days");
-    const hoursEl = timerWrap.querySelector(".ccp-val-hours");
-    const minsEl = timerWrap.querySelector(".ccp-val-minutes");
-    const secsEl = timerWrap.querySelector(".ccp-val-seconds");
+    // timerWrap stays null on pages where injection is skipped (e.g. the
+    // evergreen weeks-in-a-year reference page) — guard every access.
+    const daysEl = timerWrap ? timerWrap.querySelector(".ccp-val-days") : null;
+    const hoursEl = timerWrap ? timerWrap.querySelector(".ccp-val-hours") : null;
+    const minsEl = timerWrap ? timerWrap.querySelector(".ccp-val-minutes") : null;
+    const secsEl = timerWrap ? timerWrap.querySelector(".ccp-val-seconds") : null;
 
     const focusNum = card.querySelector(".ccp-focus-number");
     const miniSpan = card.querySelector(".ccp-mini-unit span");
-    const path = window.location.pathname.toLowerCase();
+
+    // Client-side New Year countdown — mirrors computeCountdown()'s exact
+    // convention (calendar-date `days`, remainder h/m/s to target midnight)
+    // in the VISITOR's local timezone, same as the Christmas timers.
+    const DAY_MS = 86400000, HOUR_MS = 3600000, MIN_MS = 60000;
+    const nyTargetInfo = () => {
+      const now = new Date();
+      const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
+      const isNewYearsDay = mo === 0 && d === 1;
+      const nyYear = isNewYearsDay ? y : y + 1;
+      const calendarToday = new Date(y, mo, d).getTime();
+      const calendarTarget = new Date(nyYear, 0, 1).getTime();
+      const days = isNewYearsDay ? 0 : Math.max(0, Math.round((calendarTarget - calendarToday) / DAY_MS));
+      const remaining = Math.max(0, calendarTarget - now.getTime());
+      return {
+        nyYear,
+        days,
+        hours: Math.floor((remaining % DAY_MS) / HOUR_MS),
+        minutes: Math.floor((remaining % HOUR_MS) / MIN_MS),
+        seconds: Math.floor((remaining % MIN_MS) / 1000),
+        weeks: Math.floor(days / 7),
+        totalHours: (days * 24).toLocaleString("en-US"),
+      };
+    };
+
+    // ISO week helpers for the weeks-in-a-year live mini-units.
+    const isoWeekOf = (dt) => {
+      const dd = new Date(Date.UTC(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate()));
+      dd.setUTCDate(dd.getUTCDate() + 4 - (dd.getUTCDay() || 7));
+      const yearStart = new Date(Date.UTC(dd.getUTCFullYear(), 0, 1));
+      return { week: Math.ceil(((dd - yearStart) / 86400000 + 1) / 7), isoYear: dd.getUTCFullYear() };
+    };
+    const isoWeeksInYear = (yy) => {
+      const dow = new Date(Date.UTC(yy, 0, 1)).getUTCDay();
+      const leap = (yy % 4 === 0 && yy % 100 !== 0) || yy % 400 === 0;
+      return dow === 4 || (leap && dow === 3) ? 53 : 52;
+    };
 
     // 3. Ticking loop (every 1 second)
     const tick = () => {
       const cd = computeCountdown();
+
+      // New Years page: every live surface counts to Jan 1, not Christmas.
+      if (isNewYears) {
+        const ny = nyTargetInfo();
+        if (tzPill && cd.tzInfo && !tzPill.hasAttribute("data-rendered")) {
+          tzPill.setAttribute("data-rendered", "true");
+          tzPill.innerHTML = `<span>${cd.tzInfo.flag || "📍"}</span> <span>Detected Timezone: <strong>${cd.tzInfo.country} (${cd.tzInfo.code})</strong></span>`;
+        }
+        if (daysEl) daysEl.textContent = twoDigits(ny.days);
+        if (hoursEl) hoursEl.textContent = twoDigits(ny.hours);
+        if (minsEl) minsEl.textContent = twoDigits(ny.minutes);
+        if (secsEl) secsEl.textContent = twoDigits(ny.seconds);
+        if (focusNum) focusNum.textContent = String(ny.days);
+        const miniSpans = card.querySelectorAll(".ccp-mini-unit span");
+        if (miniSpans[0]) miniSpans[0].textContent = String(ny.weeks);
+        if (miniSpans[1]) miniSpans[1].textContent = ny.totalHours;
+        return;
+      }
+
+      // Weeks-in-a-year page: hero "52" is the evergreen answer — never touch
+      // it. Only the two mini-units go live (current ISO week / weeks left),
+      // anchored to America/New_York to match the server-rendered tokens.
+      if (isWeeksInYear) {
+        const aParts = new Intl.DateTimeFormat("en-US", {
+          timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit",
+        }).formatToParts(new Date());
+        const ag = (t) => Number(aParts.find((p) => p.type === t).value);
+        const anchorDate = new Date(Date.UTC(ag("year"), ag("month") - 1, ag("day")));
+        const { week, isoYear } = isoWeekOf(anchorDate);
+        const calYear = ag("year");
+        // Late-December edge: ISO week 1 can belong to the NEXT ISO year.
+        const weeksLeft = isoYear !== calYear ? 0 : Math.max(0, isoWeeksInYear(calYear) - week);
+        const miniSpans = card.querySelectorAll(".ccp-mini-unit span");
+        if (miniSpans[0]) miniSpans[0].textContent = String(week);
+        if (miniSpans[1]) miniSpans[1].textContent = String(weeksLeft);
+        return;
+      }
 
       if (tzPill && cd.tzInfo && !tzPill.hasAttribute("data-rendered")) {
         tzPill.setAttribute("data-rendered", "true");
@@ -88,24 +173,58 @@ export default function CountdownClientSync() {
           focusNum.textContent = String(cd.weeksR);
         } else if (path.includes("month")) {
           focusNum.textContent = String(cd.monthsR);
-        } else if (path.includes("friday")) {
+        } else if (path.includes("fridays-until")) {
           focusNum.textContent = String(cd.weekday.fridays);
-        } else if (path.includes("monday")) {
+        } else if (path.includes("mondays-until")) {
           focusNum.textContent = String(cd.weekday.mondays);
-        } else if (path.includes("saturday")) {
+        } else if (path.includes("tuesdays-until")) {
+          focusNum.textContent = String(cd.weekday.tuesdays);
+        } else if (path.includes("wednesdays-until")) {
+          focusNum.textContent = String(cd.weekday.wednesdays);
+        } else if (path.includes("thursdays-until")) {
+          focusNum.textContent = String(cd.weekday.thursdays);
+        } else if (path.includes("saturdays-until")) {
           focusNum.textContent = String(cd.weekday.saturdays);
-        } else if (path.includes("sunday")) {
+        } else if (path.includes("sundays-until")) {
           focusNum.textContent = String(cd.weekday.sundays);
-        } else if (path.includes("weekend")) {
+        } else if (path.includes("weekends-until")) {
           focusNum.textContent = String(cd.weekday.weekends);
+        } else if (path.includes("shopping-days")) {
+          // Server semantics: {{DAYS_MINUS_1}} — counts through Christmas Eve.
+          focusNum.textContent = String(Math.max(0, cd.days - 1));
         } else if (path.includes("shopping")) {
           focusNum.textContent = String(cd.days);
         }
       }
 
-      if (miniSpan && focusNum) {
-        if (path.includes("second") || path.includes("hour") || path.includes("friday") || path.includes("week") || path.includes("sleep")) {
-          miniSpan.textContent = focusNum.textContent;
+      // Mini-unit sync — each page's mini-unit carries its OWN metric; it is
+      // NOT a copy of the hero number (weeks page shows days, weekdays page
+      // shows Fridays, shopping-days shows weekend sprints, etc.).
+      if (miniSpan) {
+        if (path.includes("weeks-until")) {
+          miniSpan.textContent = String(cd.days); // "Total Days Left"
+        } else if (path.includes("weekdays-until")) {
+          miniSpan.textContent = String(cd.weekday.fridays); // "Fridays Remaining"
+        } else if (path.includes("shopping-days")) {
+          miniSpan.textContent = String(cd.weekday.weekends); // "Weekend Shopping Sprints"
+        } else if (path.includes("sleep")) {
+          miniSpan.textContent = String(cd.sleeps); // "Bedtimes Remaining"
+        } else if (path.includes("weekends-until")) {
+          miniSpan.textContent = String(cd.weekday.weekends);
+        } else if (path.includes("mondays-until")) {
+          miniSpan.textContent = String(cd.weekday.mondays);
+        } else if (path.includes("tuesdays-until")) {
+          miniSpan.textContent = String(cd.weekday.tuesdays);
+        } else if (path.includes("wednesdays-until")) {
+          miniSpan.textContent = String(cd.weekday.wednesdays);
+        } else if (path.includes("thursdays-until")) {
+          miniSpan.textContent = String(cd.weekday.thursdays);
+        } else if (path.includes("fridays-until")) {
+          miniSpan.textContent = String(cd.weekday.fridays);
+        } else if (path.includes("saturdays-until")) {
+          miniSpan.textContent = String(cd.weekday.saturdays);
+        } else if (path.includes("sundays-until")) {
+          miniSpan.textContent = String(cd.weekday.sundays);
         }
       }
     };

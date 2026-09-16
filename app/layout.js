@@ -1,6 +1,29 @@
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/site-config";
 import Script from "next/script";
+import ConsentBanner from "@/components/ConsentBanner";
+import LiveCountdownStrip from "@/components/LiveCountdownStrip";
+import { computeCountdown } from "@/lib/countdown";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
+
+// Self-hosted fonts (next/font) replace the old render-blocking Google Fonts
+// @import chain in base.css: no third-party requests, no font CSS waterfall
+// and automatic fallback metrics (less layout shift). The CSS variables are
+// consumed by the --font-heading / --font-body tokens in base.css.
+const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
 
 function targetYear() {
   const now = new Date();
@@ -11,7 +34,7 @@ function targetYear() {
 }
 
 export const viewport = {
-  themeColor: "#061812",
+  themeColor: "#05130E",
 };
 
 export const metadata = {
@@ -54,6 +77,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   const year = targetYear();
+  // Server-accurate initial values for the fixed live countdown strip
+  // (client re-syncs to the visitor's timezone on mount).
+  const stripInitial = computeCountdown();
   const webSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -62,13 +88,37 @@ export default function RootLayout({ children }) {
     description: SITE_CONFIG.description,
   };
   return (
-    <html lang="en-US">
+    <html lang="en-US" className={`${outfit.variable} ${jakarta.variable}`}>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        {/* Google Consent Mode v2 defaults — MUST run before gtag.js loads.
+            Analytics storage stays denied until the visitor accepts in the
+            ConsentBanner (choice persisted in localStorage). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              (function () {
+                var consent = "denied";
+                try {
+                  if (localStorage.getItem("ccp_cookie_consent") === "granted") consent = "granted";
+                } catch (e) {}
+                gtag("consent", "default", {
+                  analytics_storage: consent,
+                  ad_storage: "denied",
+                  ad_user_data: "denied",
+                  ad_personalization: "denied",
+                  wait_for_update: 500
+                });
+              })();
+            `,
+          }}
+        />
         {/* Google tag (gtag.js) */}
         <Script
           async
@@ -87,9 +137,11 @@ export default function RootLayout({ children }) {
       <body className="ccp-sitewide-background">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema).replace(/</g, "\\u003c") }}
         />
+        <LiveCountdownStrip initial={stripInitial} />
         {children}
+        <ConsentBanner />
       </body>
     </html>
   );

@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { targetYear } from "@/lib/slug-utils";
 
 export default function NotFound() {
+  const year = targetYear();
   return (
     <div id="page" className="site">
       <header id="masthead" className="site-header">
@@ -21,7 +23,7 @@ export default function NotFound() {
         </div>
       </div>
       <footer id="colophon" className="site-footer">
-        <div className="footer-copy">© 2026 How many days until christmas. All rights reserved.</div>
+        <div className="footer-copy">© {year} How many days until christmas. All rights reserved.</div>
       </footer>
     </div>
   );

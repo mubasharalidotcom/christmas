@@ -142,20 +142,20 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
-  background: linear-gradient(135deg, #BE123C 0%, #9F1239 50%, #881337 100%);
+  background: linear-gradient(135deg, #A61236 0%, #8C1032 50%, #74102F 100%);
   color: #FFFFFF !important;
   font-weight: 700;
   border-radius: var(--r-sm);
-  border: 1px solid rgba(251, 191, 36, 0.4);
+  border: 1px solid rgba(217, 185, 104, 0.4);
   box-shadow: 0 6px 18px rgba(190, 18, 60, 0.3);
   transition: all var(--t-fast);
   text-decoration: none !important;
 }
 
 .hdc-phase2-card-link:hover {
-  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%);
+  background: linear-gradient(135deg, #C91D45 0%, #A61236 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(225, 29, 72, 0.45);
+  box-shadow: 0 8px 24px rgba(201, 29, 69, 0.45);
 }
 
 .hdc-phase2-resource-links {
@@ -197,7 +197,7 @@
 .hdc-recipe-card {
   padding: 1.35rem;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  border: 1px solid rgba(217, 185, 104, 0.25);
   border-radius: var(--r-md);
   margin: 1.25rem 0;
   box-sizing: border-box;
@@ -237,7 +237,7 @@
   padding: 0.5rem 1rem;
   border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  border: 1px solid rgba(217, 185, 104, 0.25);
   color: #F8FAFC;
   font-size: 0.85rem;
   font-weight: 600;
@@ -245,7 +245,7 @@
 }
 
 .hdc-related-list a:hover {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.2));
+  background: linear-gradient(135deg, rgba(217, 185, 104, 0.25), rgba(201, 29, 69, 0.2));
   border-color: var(--gold-400);
   color: #FFFFFF;
   transform: translateY(-2px);

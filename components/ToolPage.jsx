@@ -27,6 +27,7 @@ export default function ToolPage({ html, configKey, configExtra, script }) {
 
   return (
     <div id="page" className="site">
+      <a className="skip-link screen-reader-text" href="#main">Skip to content</a>
       <Header year={year} />
       <div id="content" className="site-content">
         <main id="main" className="site-main">

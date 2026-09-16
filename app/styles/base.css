@@ -2,26 +2,27 @@
    🎄 1. BASE DESIGN TOKENS, RESET & GLOBAL PROSE
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+/* Fonts are self-hosted via next/font (see app/layout.js). The variables
+   --font-outfit and --font-jakarta are attached to <html> by next/font;
+   the old render-blocking Google Fonts @import has been removed. */
 
 :root {
   /* Brand Festive Palette */
-  --bg-dark-base: #061913;
+  --bg-dark-base: #05130E;
   --bg-aurora-mesh: 
-    radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.32) 0%, transparent 42%),
-    radial-gradient(circle at 88% 22%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 50% 65%, rgba(245, 158, 11, 0.2) 0%, transparent 50%),
-    radial-gradient(circle at 20% 85%, rgba(14, 116, 144, 0.22) 0%, transparent 45%),
-    linear-gradient(140deg, #061e16 0%, #1e0914 38%, #08251e 72%, #140716 100%);
+    radial-gradient(circle at 15% 12%, rgba(166, 18, 54, 0.16) 0%, transparent 40%),
+    radial-gradient(circle at 86% 20%, rgba(6, 95, 70, 0.20) 0%, transparent 45%),
+    radial-gradient(circle at 50% 58%, rgba(217, 185, 104, 0.07) 0%, transparent 50%),
+    linear-gradient(150deg, #04120C 0%, #120610 46%, #061712 78%, #0A0409 100%);
 
   /* Gold Tones */
-  --gold-50: #FFFBEB;
-  --gold-100: #FEF3C7;
-  --gold-200: #FDE68A;
-  --gold-300: #FCD34D;
-  --gold-400: #FBBF24;
-  --gold-500: #F59E0B;
-  --gold-600: #D97706;
+  --gold-50: #FDFAF2;
+  --gold-100: #F7EBD0;
+  --gold-200: #EFD9A6;
+  --gold-300: #E5C87F;
+  --gold-400: #D9B968;
+  --gold-500: #C4A24F;
+  --gold-600: #A5853B;
 
   /* Emerald Tones */
   --emerald-100: #D1FAE5;
@@ -33,30 +34,30 @@
   --emerald-900: #064E3B;
 
   /* Crimson Tones */
-  --crimson-400: #FB7185;
-  --crimson-500: #F43F5E;
-  --crimson-600: #E11D48;
-  --crimson-700: #BE123C;
-  --crimson-800: #9F1239;
-  --crimson-900: #881337;
+  --crimson-400: #EE7388;
+  --crimson-500: #E03A58;
+  --crimson-600: #C91D45;
+  --crimson-700: #A61236;
+  --crimson-800: #8C1032;
+  --crimson-900: #74102F;
 
   /* Glassmorphism Tokens */
-  --glass-bg: rgba(12, 38, 29, 0.78);
+  --glass-bg: rgba(9, 28, 22, 0.84);
   --glass-bg-subtle: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(251, 191, 36, 0.3);
+  --glass-border: rgba(217, 185, 104, 0.3);
   --glass-border-subtle: rgba(255, 255, 255, 0.12);
-  --glass-shadow: 0 20px 55px rgba(0, 0, 0, 0.48);
+  --glass-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.62);
 
-  /* Fonts */
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Fonts (self-hosted via next/font; variables set on <html> in layout.js) */
+  --font-heading: var(--font-outfit), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: var(--font-jakarta), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Border Radii */
   --r-xs: 6px;
   --r-sm: 10px;
   --r-md: 14px;
-  --r-lg: 20px;
-  --r-xl: 26px;
+  --r-lg: 18px;
+  --r-xl: 20px;
   --r-full: 9999px;
 
   /* Transitions */
@@ -84,14 +85,14 @@ html {
 body,
 .ccp-sitewide-background {
   font-family: var(--font-body);
-  color: #F8FAFC;
+  color: #F5F1E8;
   line-height: 1.75;
   background: var(--bg-aurora-mesh) !important;
   background-attachment: fixed !important;
   min-height: 100vh;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   -webkit-font-smoothing: antialiased;
 }
@@ -102,7 +103,9 @@ body,
   max-width: 100%;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  /* clip (not hidden): hidden creates a scroll container that
+     silently breaks position:sticky for the header inside */
+  overflow-x: clip;
 }
 
 a {
@@ -117,14 +120,22 @@ a:hover {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: #FFFFFF;
+  color: #FFFDF8;
   line-height: 1.3;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.015em;
+}
+
+h1 { letter-spacing: -0.022em; }
+
+::selection {
+  background: rgba(217, 185, 104, 0.28);
+  color: #FFFDF8;
 }
 
 p {
-  margin-bottom: 1rem;
-  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.85rem;
+  color: rgba(245, 241, 232, 0.88);
 }
 
 p:last-child {
@@ -179,4 +190,16 @@ img {
   #ccp-snowfall-canvas {
     display: none !important;
   }
+}
+
+/* Visible keyboard focus on dark surfaces (WCAG 2.4.7 / UX-UI-OS) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--gold-400);
+  outline-offset: 2px;
 }

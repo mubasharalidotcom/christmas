@@ -91,7 +91,7 @@ function CountdownMain({ c }) {
   return (
     <div className="ccp-main-container">
       <div className="ccp-countdown-wrap" data-snowfall="yes" data-confetti="yes">
-        <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0.9rem", borderRadius: "50px", background: "rgba(251, 191, 36, 0.12)", border: "1px solid rgba(251, 191, 36, 0.3)", color: "#fbbf24", fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "1rem" }}>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.35rem 0.9rem", borderRadius: "50px", background: "rgba(217, 185, 104, 0.12)", border: "1px solid rgba(217, 185, 104, 0.3)", color: "#D9B968", fontSize: "0.78rem", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: "1rem" }}>
           <span style={{ display: "inline-block", width: "8px", height: "8px", borderRadius: "50%", background: "#10b981", boxShadow: "0 0 8px #10b981" }}></span>
           Official Live Christmas {c.year} Tracker
         </div>
@@ -99,12 +99,12 @@ function CountdownMain({ c }) {
           How Many Days Until Christmas {c.year}?
         </h1>
         <div style={{ color: "#FFFFFF", fontSize: "1.15rem", fontWeight: 700, margin: "0.25rem 0 0.75rem" }}>
-          <span style={{ color: "#fbbf24", fontWeight: 900 }}>{c.days} Days</span> Remaining Until Christmas Day!
+          <span style={{ color: "#D9B968", fontWeight: 900 }}>{c.days} Days</span> Remaining Until Christmas Day!
         </div>
 
         {/* Auto-Detected Country & Time Zone Badge */}
         {c.tzInfo && (
-          <div className="ccp-tz-pill" style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", padding: "0.35rem 0.95rem", borderRadius: "50px", background: "rgba(16, 185, 129, 0.12)", border: "1px solid rgba(16, 185, 129, 0.35)", color: "#34d399", fontSize: "0.82rem", fontWeight: 700, margin: "0 0 1rem" }}>
+          <div className="ccp-tz-pill">
             <span>{c.tzInfo.flag || "📍"}</span>
             <span>Detected Timezone: <strong>{c.tzInfo.country} ({c.tzInfo.code})</strong></span>
             <span style={{ color: "rgba(255,255,255,0.35)", margin: "0 0.15rem" }}>•</span>
@@ -132,10 +132,10 @@ function CountdownMain({ c }) {
         
         {/* Quick Tool Links */}
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.45rem", margin: "1rem 0" }}>
-          <a href="/christmas-countdown-for-kids/" className="ccp-ilink" style={{ fontSize: "0.78rem", padding: "0.35rem 0.8rem" }}>🛏️ Kids Sleeps ({c.days})</a>
-          <a href={`/how-many-fridays-until-christmas-${c.year}/`} className="ccp-ilink" style={{ fontSize: "0.78rem", padding: "0.35rem 0.8rem" }}>📅 {c.weekday.fridays} Fridays</a>
-          <a href="/christmas-budget-planner/" className="ccp-ilink" style={{ fontSize: "0.78rem", padding: "0.35rem 0.8rem" }}>💰 Budget Planner</a>
-          <a href="/christmas-countdown-image-maker/" className="ccp-ilink" style={{ fontSize: "0.78rem", padding: "0.35rem 0.8rem" }}>📸 Share Image</a>
+          <a href="/christmas-countdown-for-kids/" className="ccp-ilink ccp-ilink-sm">🛏️ Kids Sleeps ({c.days})</a>
+          <a href={`/how-many-fridays-until-christmas-${c.year}/`} className="ccp-ilink ccp-ilink-sm">📅 {c.weekday.fridays} Fridays</a>
+          <a href="/christmas-budget-planner/" className="ccp-ilink ccp-ilink-sm">💰 Budget Planner</a>
+          <a href="/christmas-countdown-image-maker/" className="ccp-ilink ccp-ilink-sm">📸 Share Image</a>
         </div>
 
         <div className="ccp-timezone-note" id="ccp-tz-note">
@@ -158,7 +158,7 @@ function CountdownMain({ c }) {
             })}
           </div>
           <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.6)", marginTop: "0.35rem" }}>
-            Season Progress: <strong style={{ color: "#FDE68A" }}>{progressPercent}%</strong> of the countdown journey complete!
+            Season Progress: <strong style={{ color: "#EFD9A6" }}>{progressPercent}%</strong> of the countdown journey complete!
           </div>
         </div>
 
@@ -300,6 +300,9 @@ function SeoContent({ c }) {
           <a href={`/how-many-seconds-until-christmas-${c.year}/`}>seconds</a>, or bedtime{" "}
           <a href={`/how-many-sleeps-until-christmas-${c.year}/`}>sleeps</a> until the big day. You can also monitor specific work & weekend milestones:{" "}
           <a href={`/how-many-mondays-until-christmas-${c.year}/`}>Mondays</a>,{" "}
+          <a href={`/how-many-tuesdays-until-christmas-${c.year}/`}>Tuesdays</a>,{" "}
+          <a href={`/how-many-wednesdays-until-christmas-${c.year}/`}>Wednesdays</a>,{" "}
+          <a href={`/how-many-thursdays-until-christmas-${c.year}/`}>Thursdays</a>,{" "}
           <a href={`/how-many-fridays-until-christmas-${c.year}/`}>Fridays</a>,{" "}
           <a href={`/how-many-saturdays-until-christmas-${c.year}/`}>Saturdays</a>,{" "}
           <a href={`/how-many-sundays-until-christmas-${c.year}/`}>Sundays</a>, or{" "}
@@ -308,27 +311,27 @@ function SeoContent({ c }) {
 
         {/* 6-Card Multi-Unit Visual Breakdown (100% Live Dynamic & Clickable) */}
         <div className="ccp-units-grid">
-          <a href={`/how-many-weeks-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-weeks-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.weeksR}</strong>
             <span>Weeks Left</span>
           </a>
-          <a href={`/how-many-months-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-months-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.monthsR}</strong>
             <span>Months Left</span>
           </a>
-          <a href={`/how-many-sleeps-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-sleeps-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.sleeps}</strong>
             <span>Bedtime Sleeps</span>
           </a>
-          <a href={`/how-many-hours-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-hours-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.hoursAlt}</strong>
             <span>Hours Total</span>
           </a>
-          <a href={`/how-many-minutes-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-minutes-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.minutesAlt}</strong>
             <span>Minutes Total</span>
           </a>
-          <a href={`/how-many-seconds-until-christmas-${c.year}/`} className="ccp-unit-box" style={{ textDecoration: "none", color: "inherit" }}>
+          <a href={`/how-many-seconds-until-christmas-${c.year}/`} className="ccp-unit-box">
             <strong>{c.secondsAlt}</strong>
             <span>Seconds Total</span>
           </a>
@@ -348,7 +351,7 @@ function SeoContent({ c }) {
         <h2>📊 Key Holiday Dates & Year-By-Year Calendar</h2>
         <div className="ccp-dual-tables-grid">
           <div>
-            <h3 style={{ fontSize: "1.1rem", color: "#FDE68A", marginBottom: "0.5rem" }}>🎄 Christmas {c.year} Key Dates</h3>
+            <h3 style={{ fontSize: "1.1rem", color: "#EFD9A6", marginBottom: "0.5rem" }}>🎄 Christmas {c.year} Key Dates</h3>
             <div className="hdc-authority-table-wrap">
               <table className="ccp-key-dates-table">
                 <thead><tr><th>Date</th><th>Day</th><th>Event</th></tr></thead>
@@ -361,7 +364,7 @@ function SeoContent({ c }) {
             </div>
           </div>
           <div>
-            <h3 style={{ fontSize: "1.1rem", color: "#FDE68A", marginBottom: "0.5rem" }}>📅 Day-of-Week History (2024–2030)</h3>
+            <h3 style={{ fontSize: "1.1rem", color: "#EFD9A6", marginBottom: "0.5rem" }}>📅 Day-of-Week History (2024–2030)</h3>
             <div className="hdc-authority-table-wrap">
               <table className="ccp-key-dates-table">
                 <thead><tr><th>Year</th><th>Day of Week</th><th>Notes</th></tr></thead>
@@ -406,7 +409,7 @@ function SeoContent({ c }) {
           Celebrations vary across the globe! In Germany, Austria, and much of central Europe, the main celebration takes place on the evening of December 24 (Heiligabend). In Spain and Latin America, celebrations extend through Three Kings&apos; Day on January 6, while Orthodox communities in Eastern Europe celebrate on January 7.
         </p>
         <p>
-          Our <a href="/">worldwide countdown tracker</a> monitors the remaining time across every global timezone, and our <a href="/traditions/">Christmas traditions directory</a> covers cultural customs from over 20 nations.
+          Our <a href="/worldwide-christmas-countdown/">worldwide countdown tracker</a> monitors the remaining time across every global timezone, and our <a href="/traditions/">Christmas traditions directory</a> covers cultural customs from over 20 nations.
         </p>
       </section>
 
@@ -422,15 +425,15 @@ function SeoContent({ c }) {
         <div className="hdc-country-grid" style={{ marginTop: "1.25rem" }}>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🎯 Anticipatory Joy</div>
-            <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Daily countdown checking triggers dopamine-linked nostalgic memory loops, extending emotional wellbeing for weeks before Christmas.</p>
+            <p className="ccp-note-text-alt">Daily countdown checking triggers dopamine-linked nostalgic memory loops, extending emotional wellbeing for weeks before Christmas.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🏡 Home Environment Effect</div>
-            <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Festive decorations and visible countdown reminders create a holiday-primed home environment that consistently lowers stress hormones.</p>
+            <p className="ccp-note-text-alt">Festive decorations and visible countdown reminders create a holiday-primed home environment that consistently lowers stress hormones.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">👨‍👩‍👧‍👦 Family Bonding</div>
-            <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Shared rituals like checking the countdown together, opening advent calendars, and planning traditions strengthen family identity and cohesion.</p>
+            <p className="ccp-note-text-alt">Shared rituals like checking the countdown together, opening advent calendars, and planning traditions strengthen family identity and cohesion.</p>
           </div>
         </div>
       </section>
@@ -461,27 +464,27 @@ function SeoContent({ c }) {
         <div className="hdc-country-grid">
           <div className="hdc-country-card">
             <div className="hdc-country-header">🎄 Decorating the Christmas Tree</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>The tradition of decorating evergreen trees originated in 16th-century Germany. Prince Albert of Saxe-Coburg and Gotha, Queen Victoria&apos;s husband, popularized it in England in 1848 after an illustration appeared in the Illustrated London News, from where it spread globally.</p>
+            <p className="ccp-note-text">The tradition of decorating evergreen trees originated in 16th-century Germany. Prince Albert of Saxe-Coburg and Gotha, Queen Victoria&apos;s husband, popularized it in England in 1848 after an illustration appeared in the Illustrated London News, from where it spread globally.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🧦 Hanging Christmas Stockings</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Legend traces the tradition of hanging stockings by the fireplace to Saint Nicholas of Myra, who allegedly dropped gold coins down a chimney which landed in stockings hung to dry — a story that evolved into today&apos;s Christmas stocking tradition.</p>
+            <p className="ccp-note-text">Legend traces the tradition of hanging stockings by the fireplace to Saint Nicholas of Myra, who allegedly dropped gold coins down a chimney which landed in stockings hung to dry — a story that evolved into today&apos;s Christmas stocking tradition.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">📅 Advent Calendars</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Advent calendars began in 19th-century Germany, initially as chalk marks on doors or lit candles. Gerhard Lang created the first printed picture Advent calendar around 1908. Today, they range from traditional chocolate windows to luxury beauty and whisky editions.</p>
+            <p className="ccp-note-text">Advent calendars began in 19th-century Germany, initially as chalk marks on doors or lit candles. Gerhard Lang created the first printed picture Advent calendar around 1908. Today, they range from traditional chocolate windows to luxury beauty and whisky editions.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🎅 Father Christmas & Santa Claus</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>The modern Santa Claus blends the Dutch Sinterklaas tradition (from Saint Nicholas) with 19th-century American literary depictions — especially Clement Clarke Moore&apos;s 1823 poem &quot;A Visit from St. Nicholas&quot; and later Coca-Cola advertising campaigns from 1931.</p>
+            <p className="ccp-note-text">The modern Santa Claus blends the Dutch Sinterklaas tradition (from Saint Nicholas) with 19th-century American literary depictions — especially Clement Clarke Moore&apos;s 1823 poem &quot;A Visit from St. Nicholas&quot; and later Coca-Cola advertising campaigns from 1931.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🕯️ Christmas Candles</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Candles at Christmas originally symbolized the Star of Bethlehem and were left burning through Christmas night in Irish and Scandinavian traditions. Advent wreath candles, lit one per week for the four Sundays before Christmas, remain a central liturgical practice in Lutheran and Catholic churches worldwide.</p>
+            <p className="ccp-note-text">Candles at Christmas originally symbolized the Star of Bethlehem and were left burning through Christmas night in Irish and Scandinavian traditions. Advent wreath candles, lit one per week for the four Sundays before Christmas, remain a central liturgical practice in Lutheran and Catholic churches worldwide.</p>
           </div>
           <div className="hdc-country-card">
             <div className="hdc-country-header">🎁 Gift Giving</div>
-            <p style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.8)", margin: 0 }}>Christian theology links gift-giving to the Magi&apos;s gifts to baby Jesus. Secular gift culture was massively accelerated by Victorian-era retail innovation, with department stores and illustrated gift catalogues from the 1880s establishing the &quot;Christmas shopping season&quot; as we know it.</p>
+            <p className="ccp-note-text">Christian theology links gift-giving to the Magi&apos;s gifts to baby Jesus. Secular gift culture was massively accelerated by Victorian-era retail innovation, with department stores and illustrated gift catalogues from the 1880s establishing the &quot;Christmas shopping season&quot; as we know it.</p>
           </div>
         </div>
         <p style={{ marginTop: "1.25rem" }}>
@@ -666,7 +669,7 @@ function ExploreSection() {
   );
 }
 
-function Footer() {
+function Footer({ year }) {
   return (
     <footer id="colophon" className="site-footer">
       <div className="footer-links">
@@ -678,7 +681,7 @@ function Footer() {
         <span className="footer-sep">·</span>
         <a href="/terms-and-conditions/">Terms &amp; Conditions</a>
       </div>
-      <div className="footer-copy">© 2026 How many days until christmas. All rights reserved.</div>
+      <div className="footer-copy">© {year} How many days until christmas. All rights reserved.</div>
     </footer>
   );
 }
@@ -710,7 +713,7 @@ function MobileMenuInit() {
   return null;
 }
 
-export default function Home() {
+export default function Home({ initial }) {
   const [live, setLive] = useState(null);
 
   useEffect(() => {
@@ -802,7 +805,11 @@ export default function Home() {
     return () => clearInterval(id);
   }, []);
 
-  const c = live ?? PLACEHOLDER;
+  // `initial` is the server-computed countdown passed from app/page.js — using
+  // it for the first client render makes hydration match the server HTML
+  // exactly (no mismatch warnings). `live` takes over after mount; PLACEHOLDER
+  // remains only as a last-resort fallback.
+  const c = live ?? initial ?? PLACEHOLDER;
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -817,7 +824,7 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: `How Many Days Until Christmas ${c.year}`,
-    url: "https://howmanydayuntil.christmas/",
+    url: "https://howmanydayuntil.christmas/how-many-days-until-christmas/",
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://howmanydayuntil.christmas/" }],
@@ -826,8 +833,8 @@ export default function Home() {
 
   return (
     <div id="page" className="site">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webSchema).replace(/</g, "\\u003c") }} />
       <a className="skip-link screen-reader-text" href="#main">Skip to content</a>
       <Header year={c.year} />
       <div id="content" className="site-content">
@@ -852,7 +859,7 @@ export default function Home() {
         </main>
         <ExploreSection />
       </div>
-      <Footer />
+      <Footer year={c.year} />
       <MobileMenuInit />
     </div>
   );

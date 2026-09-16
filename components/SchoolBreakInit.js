@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { targetYear } from "@/lib/slug-utils";
 
 /**
  * Initialises the interactive "School break countdown" tool on the
@@ -18,8 +19,10 @@ export default function SchoolBreakInit() {
     window.__hdcSchoolBreakInit__ = true;
 
     // Config the original page sets in a small inline script before the bundle.
+    // Default break date tracks the current target year (Dec 21) so the tool
+    // stays correct after the December rollover.
     window.HDCSchoolBreak = window.HDCSchoolBreak || {
-      defaultDate: "2026-12-21",
+      defaultDate: `${targetYear()}-12-21`,
       storageKey: "hdc_school_break_countdown_v1",
     };
 

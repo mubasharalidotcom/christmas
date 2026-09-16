@@ -1,30 +1,40 @@
 import ToolPage from "@/components/ToolPage";
 import { computeCountdown } from "@/lib/countdown";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { targetYear } from "@/lib/slug-utils";
 
 const SITE_URL = SITE_CONFIG.domain;
 
-export const metadata = {
-  title: "Christmas Budget Planner 2026: Savings & Gift Tracker",
-  description: "Plan your Christmas 2026 budget and private gift list with our free interactive calculator. Calculate weekly savings goals, track gift purchases, and enjoy a debt-free holiday.",
-  alternates: { canonical: `${SITE_URL}/christmas-budget-planner/` },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    siteName: SITE_CONFIG.name,
-    title: "Christmas Budget Planner 2026: Savings & Gift Tracker",
-    description: "Plan your Christmas 2026 budget and private gift list with our free interactive calculator. Calculate weekly savings goals and track gift purchases.",
-    url: `${SITE_URL}/christmas-budget-planner/`,
-    locale: "en_US",
-    images: [{ url: `${SITE_URL}/og-cover.jpg`, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Christmas Budget Planner 2026: Savings & Gift Tracker",
-    description: "Plan your Christmas 2026 budget and gift list with our free interactive calculator.",
-    images: [`${SITE_URL}/og-cover.jpg`],
-  },
-};
+// ISR: keep the rendered day/week counts and year-aware metadata at most an
+// hour behind reality without any manual redeploy.
+export const revalidate = 3600;
+
+// Year-aware metadata so titles/descriptions never contradict the on-page
+// live numbers after the December rollover.
+export async function generateMetadata() {
+  const year = targetYear();
+  return {
+    title: `Christmas Budget Planner ${year}: Savings & Gift Tracker`,
+    description: `Plan your Christmas ${year} budget and private gift list with our free interactive calculator. Calculate weekly savings goals, track gift purchases, and enjoy a debt-free holiday.`,
+    alternates: { canonical: `${SITE_URL}/christmas-budget-planner/` },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: SITE_CONFIG.name,
+      title: `Christmas Budget Planner ${year}: Savings & Gift Tracker`,
+      description: `Plan your Christmas ${year} budget and private gift list with our free interactive calculator. Calculate weekly savings goals and track gift purchases.`,
+      url: `${SITE_URL}/christmas-budget-planner/`,
+      locale: "en_US",
+      images: [{ url: `${SITE_URL}/og-cover.jpg`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Christmas Budget Planner ${year}: Savings & Gift Tracker`,
+      description: `Plan your Christmas ${year} budget and gift list with our free interactive calculator.`,
+      images: [`${SITE_URL}/og-cover.jpg`],
+    },
+  };
+}
 
 export default function BudgetPlannerPage() {
   const c = computeCountdown();
@@ -45,7 +55,7 @@ export default function BudgetPlannerPage() {
     <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981"></span>
     100% Private Browser Tool
   </div>
-  <h2>Christmas Budget Planner &amp; Gift Spending Tracker</h2>
+  <h1>Christmas Budget Planner &amp; Gift Spending Tracker</h1>
   <p>
     Establish an achievable total spending ceiling, record what you have already stashed away, and determine your exact weekly savings target for the remaining Christmas countdown. The planner currently operates on <strong>${c.days} calendar days, or approximately ${c.weeksR} weeks, until Christmas Day ${c.year}</strong>. Keep your gift list beside your calculation so gift commitments remain visible before becoming expensive last-minute surprises.
   </p>
@@ -68,7 +78,7 @@ export default function BudgetPlannerPage() {
       </div>
       <div class="hdc-phase2-field">
         <label for="hdc-p2-budget-total">Total Target Christmas Budget</label>
-        <input id="hdc-p2-budget-total" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 800" value="0">
+        <input id="hdc-p2-budget-total" type="number" inputmode="decimal" min="0" max="10000000" step="1" placeholder="e.g. 800" value="0">
       </div>
       <div class="hdc-phase2-field">
         <label for="hdc-p2-budget-saved">Amount Already Saved or Put Aside</label>
@@ -193,7 +203,7 @@ export default function BudgetPlannerPage() {
   <h2 id="hdc-budget-tips-heading">💡 7 Practical Tactics to Trim $250+ Off Your Holiday Costs</h2>
   <ul style="color: rgba(255,255,255,0.85); line-height: 1.8; margin-left: 1.25rem;">
     <li><strong>Institute a Family "Secret Santa" Rule:</strong> Instead of buying 10 small gifts across extended family, draw one name each with a generous $40–$50 limit. Everyone gets a better gift and spending drops by 50%+.</li>
-    <li><strong>Track Delivery Deadlines Early:</strong> Avoid emergency expedited courier fees ($15–$35 per order) by finalizing online orders before December 15. See our <a href="/last-day-to-order-christmas-gifts-${c.year}/" style="color:#fbbf24">Shipping Deadlines Guide</a>.</li>
+    <li><strong>Track Delivery Deadlines Early:</strong> Avoid emergency expedited courier fees ($15–$35 per order) by finalizing online orders before December 15. See our <a href="/last-day-to-order-christmas-gifts-${c.year}/" style="color:#D9B968">Shipping Deadlines Guide</a>.</li>
     <li><strong>Make Homemade Holiday Treats in Batches:</strong> Homemade fudge, spiced roasted nuts, or gingerbread jars cost ~$3 per gift and are treasured far more than generic retail trinkets.</li>
     <li><strong>Implement the "Four-Gift Rule" for Children:</strong> Something they want, something they need, something to wear, and something to read. Caps runaway toy lists and keeps expectations joyful.</li>
     <li><strong>Shop Secondhand for Vintage Decor &amp; Books:</strong> Thrift stores and vintage markets offer gorgeous heirloom holiday décor, books, and glassware for a fraction of department store retail.</li>
@@ -215,11 +225,11 @@ export default function BudgetPlannerPage() {
     </details>
     <details>
       <summary>How much should the average household spend on Christmas?</summary>
-      <p>In the US, the National Retail Federation estimates average holiday spending at approximately $875–$950 per adult. In the UK, average household spending ranges from £650–£750. However, the healthiest budget is whatever you can fund out of current income and savings without carrying debt into January.</p>
+      <p>In the US, National Retail Federation consumer surveys put average holiday spending at roughly $875–$900 per person in recent years. In the UK, survey estimates for average spending per adult range from about £460 (PwC, presents and celebrations) to around £800 (Finder, all-inclusive). However, the healthiest budget is whatever you can fund out of current income and savings without carrying debt into January.</p>
     </details>
     <details>
       <summary>When should I start saving for Christmas?</summary>
-      <p>The earlier you start, the smaller your weekly commitment. Starting in September with ${c.weeksR} weeks left requires ~$30/week for a $500 budget. Starting in January requires just $10/week. Use our <a href="/christmas-savings-plan-${c.year}/" style="color:#fbbf24">Christmas Savings Plan</a> for month-by-month schedules.</p>
+      <p>The earlier you start, the smaller your weekly commitment. Starting in mid-September — about 14 weeks out — requires roughly $36/week for a $500 budget, while starting in January needs just $10/week. Use our <a href="/christmas-savings-plan-${c.year}/" style="color:#D9B968">Christmas Savings Plan</a> for month-by-month schedules.</p>
     </details>
     <details>
       <summary>Can I track multiple currencies?</summary>
@@ -275,7 +285,7 @@ var storageWorks=!0;
 function blankState(){return{currency:'USD',total:0,saved:0,gifts:[]}}
 var state=blankState();
 function cleanText(value,maximumLength){return String(value||'').replace(/\\s+/g,' ').trim().slice(0,maximumLength)}
-function nonNegativeNumber(value){var number=Number(value);if(!isFinite(number)||number<0){return 0}return Math.min(number,1000000000)}
+function nonNegativeNumber(value){var number=Number(value);if(!isFinite(number)||number<0){return 0}if(number>10000000){return 10000000}return Math.min(number,1000000000)}
 function selectedCurrency(value){return Object.prototype.hasOwnProperty.call(supportedCurrencies,value)?value:'USD'}
 function normaliseGift(gift){if(!gift||typeof gift!=='object'){return null}
 var recipient=cleanText(gift.recipient,60);var idea=cleanText(gift.idea,120);if(!recipient||!idea){return null}
@@ -306,7 +316,9 @@ return}
 state.gifts.push({recipient:recipient,idea:idea,amount:nonNegativeNumber(amountInput.value),complete:!1});saveState();renderGifts();recipientInput.value='';ideaInput.value='';amountInput.value='';recipientInput.focus();setGiftStatus('✔ Gift for '+recipient+' added to your ledger.');updateStorageNote()}
 function clearPlanner(){if(!window.confirm('Are you sure you want to clear your budget and all gift records from this browser?')){return}
 state=blankState();removeSavedState();syncInputsFromState();recipientInput.value='';ideaInput.value='';amountInput.value='';renderBudgetResult();renderGifts();setGiftStatus(storageWorks?'All planner data has been cleared.':'Cleared.')}
-loadState();syncInputsFromState();renderBudgetResult();renderGifts();updateStorageNote();calculateButton.addEventListener('click',calculate);currency.addEventListener('change',function(){state.currency=selectedCurrency(currency.value);saveState();renderBudgetResult();renderGifts();updateStorageNote()});addGiftButton.addEventListener('click',addGift);clearButton.addEventListener('click',clearPlanner)}())
+function softRecalc(){state.total=nonNegativeNumber(totalInput.value);state.saved=nonNegativeNumber(savedInput.value);renderBudgetResult()}
+function bindEnter(input,action){input.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();action()}})}
+loadState();syncInputsFromState();renderBudgetResult();renderGifts();updateStorageNote();calculateButton.addEventListener('click',calculate);currency.addEventListener('change',function(){state.currency=selectedCurrency(currency.value);saveState();renderBudgetResult();renderGifts();updateStorageNote()});addGiftButton.addEventListener('click',addGift);clearButton.addEventListener('click',clearPlanner);totalInput.addEventListener('input',softRecalc);savedInput.addEventListener('input',softRecalc);totalInput.addEventListener('change',calculate);savedInput.addEventListener('change',calculate);bindEnter(totalInput,calculate);bindEnter(savedInput,calculate);bindEnter(recipientInput,addGift);bindEnter(ideaInput,addGift);bindEnter(amountInput,addGift)}())
 ;`;
 
   return <ToolPage html={HTML} configKey={CONFIG_KEY} configExtra={CONFIG_EXTRA} script={SCRIPT} />;

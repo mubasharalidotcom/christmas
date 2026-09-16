@@ -1,30 +1,40 @@
 import ToolPage from "@/components/ToolPage";
 import { computeCountdown } from "@/lib/countdown";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { targetYear } from "@/lib/slug-utils";
 
 const SITE_URL = SITE_CONFIG.domain;
 
-export const metadata = {
-  title: "Christmas Countdown Image Maker 2026: Free & Custom",
-  description: "Create and download free personalized Christmas 2026 countdown graphics for Instagram, Facebook, and stories. Live days counter with festive holiday themes.",
-  alternates: { canonical: `${SITE_URL}/christmas-countdown-image-maker/` },
-  robots: { index: true, follow: true },
-  openGraph: {
-    type: "website",
-    siteName: SITE_CONFIG.name,
-    title: "Christmas Countdown Image Maker 2026: Free & Custom",
-    description: "Create and download free personalized Christmas 2026 countdown graphics for Instagram, Facebook, and stories.",
-    url: `${SITE_URL}/christmas-countdown-image-maker/`,
-    locale: "en_US",
-    images: [{ url: `${SITE_URL}/og-cover.jpg`, width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Christmas Countdown Image Maker 2026: Free & Custom",
-    description: "Create and download free personalized Christmas 2026 countdown graphics for social media.",
-    images: [`${SITE_URL}/og-cover.jpg`],
-  },
-};
+// ISR: keep the rendered day count and year-aware metadata at most an hour
+// behind reality without any manual redeploy.
+export const revalidate = 3600;
+
+// Year-aware metadata so titles/descriptions never contradict the on-page
+// live numbers after the December rollover.
+export async function generateMetadata() {
+  const year = targetYear();
+  return {
+    title: `Christmas Countdown Image Maker ${year}: Free & Custom`,
+    description: `Create and download free personalized Christmas ${year} countdown graphics for Instagram, Facebook, and stories. Live days counter with festive holiday themes.`,
+    alternates: { canonical: `${SITE_URL}/christmas-countdown-image-maker/` },
+    robots: { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      siteName: SITE_CONFIG.name,
+      title: `Christmas Countdown Image Maker ${year}: Free & Custom`,
+      description: `Create and download free personalized Christmas ${year} countdown graphics for Instagram, Facebook, and stories.`,
+      url: `${SITE_URL}/christmas-countdown-image-maker/`,
+      locale: "en_US",
+      images: [{ url: `${SITE_URL}/og-cover.jpg`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `Christmas Countdown Image Maker ${year}: Free & Custom`,
+      description: `Create and download free personalized Christmas ${year} countdown graphics for social media.`,
+      images: [`${SITE_URL}/og-cover.jpg`],
+    },
+  };
+}
 
 export default function ImageMakerPage() {
   const c = computeCountdown();
@@ -45,7 +55,7 @@ export default function ImageMakerPage() {
     <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981"></span>
     Free Interactive Generator
   </div>
-  <h2>Create Your Custom Christmas Countdown Graphic</h2>
+  <h1>Create Your Custom Christmas Countdown Graphic</h1>
   <p>
     Design and download a clean, high-resolution PNG featuring the live Christmas countdown and your own custom holiday message. The generator dynamically synchronizes with today's live count: <strong>${c.days} days until Christmas Day ${c.year}</strong>. Choose a custom social aspect ratio, pick a festive theme, preview in real time, and download instantly without signing up or uploading any personal files.
   </p>
@@ -89,7 +99,7 @@ export default function ImageMakerPage() {
     <figure class="hdc-phase2-canvas-card">
       <figcaption>Real-Time Canvas Preview</figcaption>
       <div class="hdc-phase2-canvas-shell" id="hdc-p2-image-canvas-shell">
-        <canvas id="hdc-p2-image-canvas" width="1080" height="1080" aria-label="Preview of your Christmas countdown image"></canvas>
+        <canvas id="hdc-p2-image-canvas" width="1080" height="1080" role="img" aria-label="Preview of your Christmas countdown image"></canvas>
       </div>
     </figure>
   </div>
@@ -176,13 +186,13 @@ var messageCount=document.getElementById('hdc-p2-image-message-count');
 var download=document.getElementById('hdc-p2-image-download');
 var reset=document.getElementById('hdc-p2-image-reset');
 var status=document.getElementById('hdc-p2-image-status');
-if(!canvas||!shell||!format||!theme||!message||!download||!reset||!status){return}
+if(!canvas||!shell||!format||!theme||!message||!messageCount||!download||!reset||!status){return}
 var context=canvas.getContext('2d');
 if(!context){status.textContent='Your browser does not support canvas preview.';return}
 var formats={square:{width:1080,height:1080},landscape:{width:1200,height:630},story:{width:1080,height:1920}};
 var themes={
-  evergreen:{start:'#0d382c',end:'#051a14',accent:'#fbbf24',text:'#ffffff',subtle:'rgba(255,255,255,0.9)'},
-  cranberry:{start:'#881337',end:'#370e1c',accent:'#fbbf24',text:'#ffffff',subtle:'rgba(255,255,255,0.9)'},
+  evergreen:{start:'#0d382c',end:'#051a14',accent:'#D9B968',text:'#ffffff',subtle:'rgba(255,255,255,0.9)'},
+  cranberry:{start:'#74102F',end:'#370e1c',accent:'#D9B968',text:'#ffffff',subtle:'rgba(255,255,255,0.9)'},
   midnight:{start:'#1e3a8a',end:'#091535',accent:'#93c5fd',text:'#ffffff',subtle:'rgba(255,255,255,0.9)'}
 };
 function setStatus(text){status.textContent=text}
@@ -191,7 +201,8 @@ function fitText(text,maxWidth,start,minimum,weight){var size=start;context.font
 function drawSnow(width,height,colour){var count=Math.round((width*height)/20000);var index;context.fillStyle=colour;for(index=0;index<count;index+=1){var x=(Math.sin(index*91.37)+1)*0.5*width;var y=(Math.sin(index*47.13+2)+1)*0.5*height;var radius=1.2+(index%4)*Math.max(1,width/1100);context.beginPath();context.arc(x,y,radius,0,Math.PI*2);context.fill()}}
 function drawTrees(width,height,colour){var baseline=height*0.91;var positions=[0.06,0.18,0.82,0.94];var index;context.fillStyle=colour;for(index=0;index<positions.length;index+=1){var x=width*positions[index];var treeHeight=height*(index%2===0?0.24:0.17);var treeWidth=treeHeight*0.62;context.beginPath();context.moveTo(x,baseline-treeHeight);context.lineTo(x-treeWidth/2,baseline);context.lineTo(x+treeWidth/2,baseline);context.closePath();context.fill()}}
 function drawWrappedText(text,centerX,top,maxWidth,fontSize,lineHeight,colour){var words=text.split(/\\s+/).filter(Boolean);var lines=[];var line='';context.font='600 '+fontSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';words.forEach(function(word){var candidate=line?line+' '+word:word;if(line&&context.measureText(candidate).width>maxWidth){lines.push(line);line=word}else{line=candidate}});if(line){lines.push(line)}
-context.fillStyle=colour;lines.slice(0,2).forEach(function(item,index){context.fillText(item,centerX,top+index*lineHeight)})}
+if(lines.length>2){lines=lines.slice(0,2);lines[1]=lines[1]+' …'}
+context.fillStyle=colour;lines.forEach(function(item,index){context.fillText(item,centerX,top+index*lineHeight)})}
 function drawPreview(){
   var selectedFormat=formats[format.value]||formats.square;
   var selectedTheme=themes[theme.value]||themes.evergreen;
@@ -224,21 +235,21 @@ function drawPreview(){
   context.shadowBlur=Math.round(width*0.02);
   context.shadowOffsetY=Math.round(width*0.007);
   numberSize=Math.round(width*(format.value==='story'?0.26:0.22));
-  numberY=Math.round(height*(format.value==='story'?0.42:0.39));
+  numberY=Math.round(height*(format.value==='story'?0.42:format.value==='landscape'?0.30:0.39));
   context.fillStyle=selectedTheme.text;
   context.font='900 '+numberSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   context.fillText(String(days),centerX,numberY);
   labelSize=Math.round(width*0.065);
   context.font='800 '+labelSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   context.fillStyle=selectedTheme.accent;
-  context.fillText(days===1?'DAY UNTIL CHRISTMAS':'DAYS UNTIL CHRISTMAS',centerX,numberY+numberSize*0.62);
+  context.fillText(days===0?'MERRY CHRISTMAS!':days===1?'DAY UNTIL CHRISTMAS':'DAYS UNTIL CHRISTMAS',centerX,numberY+numberSize*0.62);
   titleSize=fitText('CHRISTMAS '+year,width*0.76,Math.round(width*0.055),28,'700');
   context.font='700 '+titleSize+'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   context.fillStyle=selectedTheme.subtle;
   context.fillText('CHRISTMAS '+year,centerX,numberY+numberSize*0.99);
   context.shadowBlur=0;
   context.shadowOffsetY=0;
-  if(messageText){drawWrappedText(messageText,centerX,numberY+numberSize*1.35,width*0.76,Math.round(width*0.036),Math.round(width*0.05),selectedTheme.subtle)}
+  if(messageText){drawWrappedText(messageText,centerX,Math.min(numberY+numberSize*1.35,height*0.86),width*0.76,Math.round(width*0.036),Math.round(width*0.05),selectedTheme.subtle)}
   context.fillStyle='rgba(255,255,255,0.75)';
   context.font='600 '+Math.round(width*0.022)+'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   context.fillText('howmanydayuntil.christmas',centerX,height-Math.round(height*0.045));

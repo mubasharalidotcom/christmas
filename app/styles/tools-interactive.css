@@ -16,13 +16,13 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.85rem 1.6rem;
-  background: linear-gradient(135deg, #BE123C 0%, #9F1239 50%, #881337 100%) !important;
+  background: linear-gradient(135deg, #A61236 0%, #8C1032 50%, #74102F 100%) !important;
   color: #FFFFFF !important;
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   border-radius: var(--r-md);
-  border: 1px solid rgba(251, 191, 36, 0.45) !important;
+  border: 1px solid rgba(217, 185, 104, 0.45) !important;
   box-shadow: 0 6px 20px rgba(190, 18, 60, 0.35);
   cursor: pointer;
   transition: all var(--t-fast);
@@ -35,10 +35,10 @@
 .hdc-phase2-primary-button:hover,
 .ccp-btn-primary:hover,
 .wp-block-button__link:hover {
-  background: linear-gradient(135deg, #E11D48 0%, #BE123C 100%) !important;
+  background: linear-gradient(135deg, #C91D45 0%, #A61236 100%) !important;
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(225, 29, 72, 0.45);
-  border-color: rgba(251, 191, 36, 0.75) !important;
+  box-shadow: 0 8px 25px rgba(201, 29, 69, 0.45);
+  border-color: rgba(217, 185, 104, 0.75) !important;
 }
 
 .hdc-authority-button-secondary,
@@ -65,7 +65,7 @@
 .hdc-phase2-secondary-button:hover,
 .ccp-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.18) !important;
-  border-color: rgba(251, 191, 36, 0.5) !important;
+  border-color: rgba(217, 185, 104, 0.5) !important;
   color: var(--gold-200) !important;
   transform: translateY(-2px);
 }
@@ -74,7 +74,7 @@ select, input[type="text"], input[type="number"], input[type="date"], input[type
   width: 100%;
   padding: 0.75rem 1rem;
   background: rgba(8, 26, 20, 0.85);
-  border: 1px solid rgba(251, 191, 36, 0.35);
+  border: 1px solid rgba(217, 185, 104, 0.35);
   border-radius: var(--r-md);
   color: #FFFFFF;
   font-family: var(--font-body);
@@ -86,7 +86,7 @@ select, input[type="text"], input[type="number"], input[type="date"], input[type
 select:focus, input:focus, textarea:focus {
   outline: none;
   border-color: var(--gold-400);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+  box-shadow: 0 0 0 3px rgba(217, 185, 104, 0.25);
   background: rgba(8, 26, 20, 0.95);
 }
 
@@ -145,9 +145,9 @@ select:focus, input:focus, textarea:focus {
   gap: 0.5rem;
   padding: 0.3rem 0.85rem;
   border-radius: 50px;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  color: #fbbf24;
+  background: rgba(217, 185, 104, 0.12);
+  border: 1px solid rgba(217, 185, 104, 0.35);
+  color: #D9B968;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -155,6 +155,7 @@ select:focus, input:focus, textarea:focus {
   margin-bottom: 0.75rem;
 }
 
+.hdc-phase2-tool-intro h1,
 .hdc-phase2-tool-intro h2 {
   font-size: clamp(1.5rem, 3.5vw, 2.2rem);
   font-weight: 900;
@@ -340,7 +341,7 @@ select:focus, input:focus, textarea:focus {
   -webkit-overflow-scrolling: touch;
   margin: 1.5rem 0;
   border-radius: var(--r-md);
-  border: 1px solid rgba(251, 191, 36, 0.35);
+  border: 1px solid rgba(217, 185, 104, 0.35);
   box-sizing: border-box;
   display: block;
 }
@@ -362,7 +363,7 @@ select:focus, input:focus, textarea:focus {
   font-size: 0.92rem;
   padding: 1rem 1.25rem;
   text-align: left;
-  border-bottom: 1.5px solid rgba(251, 191, 36, 0.3);
+  border-bottom: 1.5px solid rgba(217, 185, 104, 0.3);
 }
 
 .hdc-phase2-gift-table td {
@@ -411,7 +412,7 @@ select:focus, input:focus, textarea:focus {
   font-weight: 900;
   color: var(--gold-300);
   font-size: 1.1rem;
-  border-top: 2px solid rgba(251, 191, 36, 0.35);
+  border-top: 2px solid rgba(217, 185, 104, 0.35);
 }
 
 .hdc-phase2-empty-state {
@@ -444,7 +445,7 @@ select:focus, input:focus, textarea:focus {
   background: rgba(0, 0, 0, 0.5);
   padding: 1rem;
   border-radius: var(--r-lg);
-  border: 1.5px solid rgba(251, 191, 36, 0.35);
+  border: 1.5px solid rgba(217, 185, 104, 0.35);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
 }
 
@@ -467,7 +468,7 @@ select:focus, input:focus, textarea:focus {
 }
 
 .hdc-phase2-tool-faq details[open] {
-  border-color: rgba(251, 191, 36, 0.4);
+  border-color: rgba(217, 185, 104, 0.4);
   background: rgba(0, 0, 0, 0.4);
 }
 
@@ -493,7 +494,7 @@ select:focus, input:focus, textarea:focus {
   margin: 1.25rem 0;
   padding: 1.25rem;
   background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  border: 1px solid rgba(217, 185, 104, 0.25);
   border-radius: var(--r-md);
   box-sizing: border-box;
 }
@@ -585,7 +586,7 @@ select:focus, input:focus, textarea:focus {
   justify-content: center;
   min-height: 85px;
   padding: 0.75rem;
-  border: 2px dashed rgba(251, 191, 36, 0.5);
+  border: 2px dashed rgba(217, 185, 104, 0.5);
   border-radius: var(--r-sm);
   background: rgba(255, 255, 255, 0.07);
   text-align: center;

@@ -6,8 +6,8 @@
 .ccp-page-container {
   width: 100%;
   max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 0 1rem;
+  margin: 1.12rem auto;
+  padding: 0 0.75rem;
   box-sizing: border-box;
   position: relative;
   z-index: 1;
@@ -17,7 +17,7 @@
 .ccp-breadcrumb {
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.94rem;
   padding: 0.4rem 0;
   display: flex;
   flex-wrap: wrap;
@@ -48,9 +48,9 @@
   -webkit-backdrop-filter: blur(24px);
   border: 1.5px solid var(--glass-border);
   border-radius: var(--r-xl);
-  padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.3rem, 5vw, 1.95rem) clamp(0.75rem, 3vw, 1.3rem);
   text-align: center;
-  margin-bottom: 2rem;
+  margin-bottom: 1.3rem;
   box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
@@ -62,8 +62,8 @@
   background: linear-gradient(180deg, #FFFFFF 15%, var(--gold-200) 65%, var(--gold-400) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  text-shadow: 0 4px 25px rgba(251, 191, 36, 0.35);
-  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 25px rgba(217, 185, 104, 0.35);
+  margin-bottom: 0.42rem;
   font-variant-numeric: tabular-nums;
 }
 
@@ -71,24 +71,24 @@
   font-size: clamp(1.2rem, 3vw, 1.6rem);
   font-weight: 800;
   color: #FFFFFF;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.42rem;
 }
 
 .ccp-focus-date {
   font-size: 0.9rem;
   color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.94rem;
 }
 
 /* Mini Live Timer Badge */
 .ccp-mini-timer {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.51rem;
   background: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(217, 185, 104, 0.3);
   border-radius: var(--r-full);
-  padding: 0.5rem 1.4rem;
+  padding: 0.42rem 1.05rem;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
@@ -111,8 +111,8 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-  margin-bottom: 2rem;
+  padding: clamp(1.05rem, 3vw, 1.46rem);
+  margin-bottom: 1.3rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -121,7 +121,7 @@
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--gold-400);
-  margin: 1.5rem 0 0.6rem;
+  margin: 1.12rem 0 0.51rem;
 }
 
 .ccp-seo-text h2:first-child {
@@ -129,7 +129,7 @@
 }
 
 .ccp-seo-text p {
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   font-size: 1rem;
   line-height: 1.75;
 }
@@ -138,7 +138,7 @@
   text-align: center;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.6);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.12rem;
   font-style: italic;
 }
 
@@ -146,8 +146,8 @@
 .ccp-grid-tables {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  gap: 1.12rem;
+  margin-bottom: 1.3rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -159,8 +159,8 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-  margin-bottom: 2rem;
+  padding: clamp(1.05rem, 3vw, 1.46rem);
+  margin-bottom: 1.3rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -169,7 +169,7 @@
   font-size: 1.4rem;
   font-weight: 800;
   color: var(--gold-400);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.42rem;
   text-align: center;
 }
 
@@ -177,13 +177,13 @@
   color: rgba(255, 255, 255, 0.7);
   font-size: 0.9rem;
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.94rem;
 }
 
 .ccp-schedule-list-wrap {
   max-height: 380px;
   overflow-y: auto;
-  padding-right: 0.5rem;
+  padding-right: 0.42rem;
 }
 
 .ccp-schedule-list-wrap::-webkit-scrollbar {
@@ -204,8 +204,8 @@
   counter-increment: sched-counter;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 0.85rem;
+  gap: 0.64rem;
+  padding: 0.51rem 0.72rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.92rem;
   color: rgba(255, 255, 255, 0.9);
@@ -231,7 +231,7 @@
 
 /* FAQ Accordion (Native Collapsible Details/Summary) */
 .ccp-faq-section {
-  margin: 2.5rem 0;
+  margin: 1.62rem 0;
   width: 100%;
   box-sizing: border-box;
 }
@@ -241,13 +241,13 @@
   font-weight: 800;
   color: var(--gold-400);
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.94rem;
 }
 
 .ccp-faq-accordion {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.72rem;
   width: 100%;
 }
 
@@ -270,7 +270,7 @@ details.ccp-faq-item:hover {
 .ccp-faq-question,
 summary.ccp-faq-question {
   width: 100%;
-  padding: 1.1rem 1.4rem;
+  padding: 0.83rem 1.05rem;
   background: transparent;
   border: none;
   color: #FFFFFF;
@@ -282,7 +282,7 @@ summary.ccp-faq-question {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   list-style: none;
   user-select: none;
   box-sizing: border-box;
@@ -293,7 +293,7 @@ summary.ccp-faq-question::-webkit-details-marker {
 }
 
 summary.ccp-faq-question:hover {
-  background: rgba(251, 191, 36, 0.08);
+  background: rgba(217, 185, 104, 0.08);
 }
 
 .ccp-faq-icon {
@@ -312,7 +312,7 @@ details[open] .ccp-faq-icon {
 }
 
 .ccp-faq-answer {
-  padding: 0.25rem 1.4rem 1.25rem;
+  padding: 0.25rem 1.05rem 0.94rem;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.75;
   font-size: 0.95rem;
@@ -325,8 +325,8 @@ details[open] .ccp-faq-icon {
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-  margin-top: 2rem;
+  padding: clamp(1.05rem, 3vw, 1.46rem);
+  margin-top: 1.3rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -336,13 +336,13 @@ details[open] .ccp-faq-icon {
   font-weight: 800;
   color: var(--gold-400);
   text-align: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.94rem;
 }
 
 .ccp-interlinks-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem;
+  gap: 0.47rem;
   justify-content: center;
   list-style: none;
 }
@@ -351,10 +351,10 @@ details[open] .ccp-faq-icon {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.5rem 1rem;
+  padding: 0.42rem 0.75rem;
   border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  border: 1px solid rgba(217, 185, 104, 0.25);
   color: #F8FAFC;
   font-size: 0.85rem;
   font-weight: 600;
@@ -363,11 +363,11 @@ details[open] .ccp-faq-icon {
 }
 
 .ccp-ilink:hover {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(225, 29, 72, 0.2));
+  background: linear-gradient(135deg, rgba(217, 185, 104, 0.25), rgba(201, 29, 69, 0.2));
   border-color: var(--gold-400);
   color: #FFFFFF;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(251, 191, 36, 0.25);
+  box-shadow: 0 6px 20px rgba(217, 185, 104, 0.25);
 }
 
 .ccp-ilink strong {
@@ -375,7 +375,7 @@ details[open] .ccp-faq-icon {
 }
 
 .ccp-ilink-active {
-  background: rgba(251, 191, 36, 0.25) !important;
+  background: rgba(217, 185, 104, 0.25) !important;
   border-color: var(--gold-400) !important;
   color: var(--gold-200) !important;
   cursor: default;

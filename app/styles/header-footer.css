@@ -5,16 +5,16 @@
 /* --- Sticky Header --- */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 36px;
   z-index: 100;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.5rem;
+  padding: 0.72rem 1.12rem;
   background: rgba(6, 22, 17, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  border-bottom: 1px solid rgba(217, 185, 104, 0.25);
   box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
   width: 100%;
   box-sizing: border-box;
@@ -28,7 +28,7 @@
 .site-title-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
   text-decoration: none;
 }
 
@@ -76,7 +76,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.85);
-  padding: 0.5rem 0.85rem;
+  padding: 0.42rem 0.72rem;
   border-radius: var(--r-xs);
   background: transparent;
   border: none;
@@ -93,7 +93,7 @@
 .current-menu-ancestor > .nav-dropdown-trigger,
 .nav-dropdown-trigger.active,
 .nav-dropdown-trigger.active-ancestor {
-  background: rgba(251, 191, 36, 0.15);
+  background: rgba(217, 185, 104, 0.15);
   color: var(--gold-400);
 }
 
@@ -116,10 +116,10 @@
   background: rgba(6, 24, 18, 0.98);
   backdrop-filter: blur(25px);
   -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  border: 1px solid rgba(217, 185, 104, 0.25);
   border-radius: var(--r-md);
-  padding: 0.5rem;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(251, 191, 36, 0.08);
+  padding: 0.42rem;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 20px rgba(217, 185, 104, 0.08);
   z-index: 1000;
   flex-direction: column;
   gap: 0.2rem;
@@ -154,10 +154,10 @@
 .sub-menu a {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.51rem;
   font-size: 0.84rem;
   font-weight: 500;
-  padding: 0.5rem 0.75rem;
+  padding: 0.42rem 0.64rem;
   border-radius: 6px;
   color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
@@ -166,7 +166,7 @@
 
 .sub-menu a:hover,
 .sub-menu .current-menu-item > a {
-  background: rgba(251, 191, 36, 0.18);
+  background: rgba(217, 185, 104, 0.18);
   color: var(--gold-300);
   transform: translateX(3px);
 }
@@ -191,7 +191,7 @@
   width: 40px;
   height: 40px;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(217, 185, 104, 0.3);
   border-radius: var(--r-xs);
   cursor: pointer;
   padding: 8px;
@@ -223,10 +223,10 @@
 .site-footer {
   background: rgba(4, 18, 14, 0.96);
   backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(251, 191, 36, 0.2);
-  padding: 3rem 1.5rem 2.5rem;
+  border-top: 1px solid rgba(217, 185, 104, 0.2);
+  padding: 1.95rem 1.12rem 1.62rem;
   text-align: center;
-  margin-top: 4rem;
+  margin-top: 2.6rem;
   width: 100%;
   box-sizing: border-box;
 }
@@ -235,8 +235,8 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 1.25rem;
-  margin-bottom: 1rem;
+  gap: 0.42rem 0.94rem;
+  margin-bottom: 0.75rem;
 }
 
 .footer-links a {
@@ -256,4 +256,87 @@
 .footer-copy {
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================================
+   🎄 LIVE COUNTDOWN STRIP — "departure board" rebrand (2026-09)
+   Fixed top strip on every page: the site's core answer always
+   visible in the first 3 seconds (UX-UI-OS). Board-style mono
+   numerals, live pulse dot, dashed perforation underline.
+   ============================================================ */
+html {
+  scroll-padding-top: 110px;
+}
+
+.ccp-live-strip {
+  /* In-flow sticky (not fixed): strip and header are adjacent flow
+     boxes, so no gap/seam can ever appear between them. overflow-x
+     on body/#page is clip (not hidden) so sticky works. */
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  padding: 0 0.75rem;
+  background: linear-gradient(180deg, #0A2018 0%, #061410 100%);
+  border-bottom: 1px dashed rgba(217, 185, 104, 0.4);
+  font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.09em;
+  color: rgba(245, 241, 232, 0.82);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ccp-live-strip b {
+  color: var(--gold-300);
+  font-weight: 700;
+}
+
+.ccp-live-route {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+.ccp-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+  margin-right: 0.5rem;
+  animation: ccp-live-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ccp-live-pulse {
+  50% { opacity: 0.4; }
+}
+
+.ccp-live-sep {
+  color: rgba(217, 185, 104, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ccp-live-dot { animation: none; }
+}
+
+@media (max-width: 480px) {
+  .ccp-live-strip { font-size: 0.68rem; gap: 0.5rem; }
+}
+
+@media (max-width: 370px) {
+  .ccp-live-year, .ccp-live-route { display: none; }
+}
+
+@media print {
+  .ccp-live-strip { display: none; }
 }

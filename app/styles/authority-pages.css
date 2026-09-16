@@ -9,7 +9,7 @@
 .site-main {
   width: 100%;
   max-width: 1100px;
-  margin: 1.5rem auto;
+  margin: 1.12rem auto;
   box-sizing: border-box;
   position: relative;
   z-index: 1;
@@ -17,7 +17,7 @@
 
 .site-main {
   max-width: 960px;
-  margin: 1.5rem auto;
+  margin: 1.12rem auto;
   width: 100%;
   box-sizing: border-box;
   background: transparent !important;
@@ -25,7 +25,7 @@
   box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  padding: 0 clamp(0.75rem, 2vw, 1.25rem);
+  padding: 0 clamp(0.64rem, 2vw, 0.94rem);
 }
 
 .site-main .page-content-wrapper {
@@ -51,8 +51,8 @@
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: var(--r-lg);
-  padding: clamp(1.4rem, 3vw, 2.25rem);
-  margin: 1.75rem 0;
+  padding: clamp(1.05rem, 3vw, 1.46rem);
+  margin: 1.31rem 0;
   box-shadow: var(--glass-shadow);
   width: 100%;
   box-sizing: border-box;
@@ -68,8 +68,8 @@
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--crimson-500);
-  margin-bottom: 0.5rem;
+  color: var(--crimson-400); /* WCAG AA: crimson-500 was 4.17 on glass */
+  margin-bottom: 0.42rem;
 }
 
 .hdc-authority-direct-answer {
@@ -82,15 +82,15 @@
 .hdc-authority-live-sentence {
   font-size: 0.95rem;
   color: rgba(255, 255, 255, 0.8);
-  margin: 0.85rem 0;
+  margin: 0.72rem 0;
 }
 
 /* 4-Metric Receipt Grid (Zero-Cut Auto-Fit) */
 .hdc-authority-receipt {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.85rem;
-  margin: 1.5rem 0;
+  gap: 0.72rem;
+  margin: 1.12rem 0;
   width: 100%;
   box-sizing: border-box;
 }
@@ -99,7 +99,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  padding: 0.9rem 1.1rem;
+  padding: 0.77rem 0.83rem;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-left: 3px solid var(--gold-400);
@@ -127,13 +127,13 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 0.85rem 1.1rem;
+  gap: 0.42rem 0.75rem;
+  padding: 0.72rem 0.83rem;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-sm);
   font-size: 0.92rem;
-  margin: 1.25rem 0;
+  margin: 0.94rem 0;
   box-sizing: border-box;
 }
 
@@ -151,8 +151,8 @@
 .hdc-authority-milestone-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.85rem;
-  margin: 1.5rem 0;
+  gap: 0.72rem;
+  margin: 1.12rem 0;
   width: 100%;
   box-sizing: border-box;
 }
@@ -162,7 +162,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.35rem;
-  padding: 1.1rem 0.85rem;
+  padding: 0.83rem 0.72rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
@@ -184,12 +184,12 @@
 .hdc-authority-wording dl {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin-top: 1rem;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
 
 .hdc-authority-wording dl > div {
-  padding: 1.1rem;
+  padding: 0.83rem;
   border-left: 4px solid var(--emerald-500);
   border-radius: 0 var(--r-md) var(--r-md) 0;
   background: rgba(255, 255, 255, 0.05);
@@ -211,15 +211,15 @@
 .hdc-authority-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin: 1.5rem 0;
+  gap: 0.94rem;
+  margin: 1.12rem 0;
   width: 100%;
 }
 
 .hdc-authority-card-grid > article {
   display: flex;
   flex-direction: column;
-  padding: 1.35rem;
+  padding: 1.01rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
@@ -232,7 +232,7 @@
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  margin: 1.5rem 0;
+  margin: 1.12rem 0;
   border: 1px solid var(--glass-border);
   border-radius: var(--r-md);
   background: rgba(0, 0, 0, 0.3);
@@ -269,23 +269,23 @@ table {
 }
 
 th {
-  background: rgba(251, 191, 36, 0.15);
+  background: rgba(217, 185, 104, 0.15);
   color: var(--gold-200);
   font-weight: 700;
   text-align: left;
-  padding: 0.85rem 1.1rem;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+  padding: 0.72rem 0.83rem;
+  border-bottom: 1px solid rgba(217, 185, 104, 0.25);
   white-space: nowrap;
 }
 
 td {
-  padding: 0.8rem 1.1rem;
+  padding: 0.68rem 0.83rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.9);
 }
 
 tr:hover td {
-  background: rgba(251, 191, 36, 0.06);
+  background: rgba(217, 185, 104, 0.06);
 }
 
 /* Authority FAQ Details */
@@ -294,7 +294,7 @@ tr:hover td {
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
   overflow: hidden;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.72rem;
   transition: all var(--t-fast);
 }
 
@@ -303,7 +303,7 @@ tr:hover td {
 }
 
 .hdc-authority-faq summary {
-  padding: 1.1rem 1.35rem;
+  padding: 0.83rem 1.01rem;
   font-family: var(--font-heading);
   font-size: 1.05rem;
   font-weight: 700;
@@ -312,7 +312,7 @@ tr:hover td {
 }
 
 .hdc-authority-faq details p {
-  padding: 0 1.35rem 1.25rem;
+  padding: 0 1.01rem 0.94rem;
   color: rgba(255, 255, 255, 0.85);
   line-height: 1.75;
 }
@@ -321,14 +321,14 @@ tr:hover td {
 .hdc-bucket-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0;
+  gap: 0.75rem;
+  margin: 1.12rem 0;
 }
 .hdc-bucket-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.85rem;
-  padding: 1rem 1.2rem;
+  gap: 0.72rem;
+  padding: 0.75rem 0.9rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
@@ -356,13 +356,13 @@ tr:hover td {
 .hdc-tier-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 1.25rem;
-  margin: 1.75rem 0;
+  gap: 0.94rem;
+  margin: 1.31rem 0;
 }
 .hdc-tier-card {
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  padding: 1.12rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--r-lg);
@@ -381,19 +381,19 @@ tr:hover td {
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.55rem;
   border-radius: 50px;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.64rem;
 }
 .hdc-tier-title {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   color: #FFF;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.42rem;
 }
 .hdc-tier-list {
-  margin: 0.75rem 0;
-  padding-left: 1.25rem;
+  margin: 0.64rem 0;
+  padding-left: 0.94rem;
   color: rgba(255, 255, 255, 0.85);
   font-size: 0.92rem;
   line-height: 1.6;
@@ -403,17 +403,17 @@ tr:hover td {
 .hdc-recipe-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 1.25rem;
-  margin: 1.75rem 0;
+  gap: 0.94rem;
+  margin: 1.31rem 0;
 }
 .hdc-recipe-card {
-  padding: 1.35rem;
+  padding: 1.01rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.42rem;
 }
 .hdc-recipe-category {
   font-size: 0.75rem;
@@ -432,11 +432,11 @@ tr:hover td {
 .hdc-country-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.25rem;
-  margin: 1.75rem 0;
+  gap: 0.94rem;
+  margin: 1.31rem 0;
 }
 .hdc-country-card {
-  padding: 1.35rem;
+  padding: 1.01rem;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: var(--r-md);
@@ -445,32 +445,32 @@ tr:hover td {
 .hdc-country-header {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   font-size: 1.15rem;
   font-weight: 700;
   color: #FFF;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.42rem;
 }
 
 /* --- Callout Highlight Card --- */
 .hdc-callout-card {
-  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(16, 185, 129, 0.08));
-  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: linear-gradient(135deg, rgba(217, 185, 104, 0.12), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(217, 185, 104, 0.35);
   border-radius: var(--r-md);
-  padding: 1.35rem 1.6rem;
-  margin: 1.5rem 0;
+  padding: 1.01rem 1.2rem;
+  margin: 1.12rem 0;
 }
 .hdc-callout-title {
   font-family: var(--font-heading);
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--gold-300);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.42rem;
 }
 
 /* --- Responsive Article Images System --- */
 .ccp-article-figure {
-  margin: 1.85rem 0;
+  margin: 1.39rem 0;
   width: 100%;
   border-radius: var(--r-lg);
   overflow: hidden;
@@ -495,25 +495,203 @@ tr:hover td {
 }
 
 .ccp-article-figure figcaption {
-  padding: 0.75rem 1.25rem;
+  padding: 0.64rem 0.94rem;
   font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.8);
   font-style: italic;
   background: rgba(6, 22, 17, 0.95);
-  border-top: 1px solid rgba(251, 191, 36, 0.2);
+  border-top: 1px solid rgba(217, 185, 104, 0.2);
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.42rem;
 }
 
 @media (max-width: 600px) {
   .ccp-article-figure {
-    margin: 1.25rem 0;
+    margin: 0.94rem 0;
     border-radius: var(--r-md);
   }
   .ccp-article-figure figcaption {
-    padding: 0.6rem 0.85rem;
+    padding: 0.51rem 0.72rem;
     font-size: 0.78rem;
   }
 }
 
+
+/* ============================================================
+   🎄 READABILITY & DEPTH PASS (2026-09)
+   1) Flatten second-level boxes: cards sitting INSIDE a glass
+      card no longer stack their own heavy bg/border (kills the
+      "container inside container" look).
+   2) Comfortable text measure (~82ch) + slightly larger prose
+      + warmer contrast for long-form reading.
+   ============================================================ */
+.ccp-home-card .hdc-tier-card,
+.ccp-home-card .ccp-faq-item,
+.ccp-home-card details.ccp-faq-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.hdc-authority-direct-answer,
+.ccp-home-card p,
+.ccp-faq-answer {
+  max-width: 82ch;
+}
+
+.ccp-home-card p {
+  font-size: 1.0625rem;
+  color: rgba(245, 241, 232, 0.92);
+}
+
+.ccp-faq-answer {
+  font-size: 1rem;
+  color: rgba(245, 241, 232, 0.9);
+}
+
+.ccp-home-card li {
+  max-width: 82ch;
+  font-size: 1.0625rem;
+}
+
+/* ============================================================
+   🎄 EDITORIAL FLATTENING PASS (2026-09)
+   Box fatigue fix: prose sections on CONTENT pages now sit on
+   the calm page background with hairline dividers. Glass boxes
+   remain only where they carry meaning: hero focus card, stat
+   receipt, direct-answer callout, FAQ items, interlink panel.
+   Scoped to .ccp-page-container so homepage/head-term cards
+   (HomeClient/HomeHub) keep their approved glass design.
+   ============================================================ */
+.ccp-page-container .ccp-home-card {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  border-top: 1px dashed rgba(217, 185, 104, 0.22);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1.62rem clamp(0.25rem, 2vw, 0.75rem) 1.12rem;
+  margin: 0;
+}
+
+.ccp-page-container .ccp-home-card h2 {
+  margin-bottom: 0.83rem;
+}
+
+/* Premium list styling — gold diamond bullets, airy rhythm */
+.ccp-page-container .ccp-home-card ul,
+.ccp-page-container .hdc-authority-answer ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.77rem 0 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.ccp-page-container .ccp-home-card ul li,
+.ccp-page-container .hdc-authority-answer ul li {
+  position: relative;
+  padding-left: 1.27rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(245, 241, 232, 0.92);
+  max-width: 82ch;
+}
+
+.ccp-page-container .ccp-home-card ul li::before,
+.ccp-page-container .hdc-authority-answer ul li::before {
+  content: "◆";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.1em;
+  font-size: 0.72em;
+  color: var(--gold-400);
+  opacity: 0.9;
+}
+
+/* Numbered steps — gold counters for process content */
+.ccp-page-container .ccp-home-card ol,
+.ccp-page-container .hdc-authority-answer ol {
+  list-style: none;
+  counter-reset: ccp-step;
+  padding-left: 0;
+  margin: 0.77rem 0 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.ccp-page-container .ccp-home-card ol li,
+.ccp-page-container .hdc-authority-answer ol li {
+  counter-increment: ccp-step;
+  position: relative;
+  padding-left: 1.56rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(245, 241, 232, 0.92);
+  max-width: 82ch;
+}
+
+.ccp-page-container .ccp-home-card ol li::before,
+.ccp-page-container .hdc-authority-answer ol li::before {
+  content: counter(ccp-step);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.7rem;
+  height: 1.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(217, 185, 104, 0.14);
+  border: 1px solid rgba(217, 185, 104, 0.4);
+  color: var(--gold-300);
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* FAQ answers: converted bullet lists (crammed-semicolon fix) */
+.ccp-faq-answer ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.64rem 0 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.47rem;
+}
+
+.ccp-faq-answer ul li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(245, 241, 232, 0.9);
+  max-width: 82ch;
+}
+
+.ccp-faq-answer ul li::before {
+  content: "◆";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.15em;
+  font-size: 0.7em;
+  color: var(--gold-400);
+  opacity: 0.9;
+}
+
+.ccp-faq-answer ul li strong {
+  color: var(--gold-200);
+}
+
+/* Departure-board numerals: no width jitter while ticking */
+.ccp-focus-number,
+.ccp-timer,
+.ccp-mini-unit span,
+[class*="ccp-val-"] {
+  font-variant-numeric: tabular-nums;
+}

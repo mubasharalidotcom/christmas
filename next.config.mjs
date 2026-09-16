@@ -29,6 +29,9 @@ const YEAR_BASES = [
   "how-many-minutes-until-christmas",
   "how-many-saturdays-until-christmas",
   "how-many-sundays-until-christmas",
+  "how-many-thursdays-until-christmas",
+  "how-many-tuesdays-until-christmas",
+  "how-many-wednesdays-until-christmas",
 ];
 
 // Legacy URLs that had the year embedded mid-slug rather than as a trailing
@@ -79,6 +82,22 @@ const nextConfig = {
   trailingSlash: true,
   async redirects() {
     return buildRedirects();
+  },
+  // Baseline hardening headers for every response. CSP is intentionally not
+  // set (the site relies on inline JSON-LD, inline scripts and GA) — adding a
+  // strict CSP would break existing functionality.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
   },
 };
 

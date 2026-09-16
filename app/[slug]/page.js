@@ -11,7 +11,10 @@ import { faqPageSchema } from "@/lib/faq-schema";
 import { baseSlug, hasYearSuffix, yearSlug, slugYear, targetYear } from "@/lib/slug-utils";
 import { SITE_CONFIG } from "@/lib/site-config";
 
-const yearNow = targetYear();
+// ISR: regenerate each page at most once per hour so build-time values
+// (day counts, dates, year) never drift more than an hour behind reality.
+export const revalidate = 3600;
+
 const SITE_URL = SITE_CONFIG.domain;
 
 
@@ -48,6 +51,7 @@ const decodeHtmlEntities = (str = "") =>
 // Year-suffixed pages are served under <base>-<currentYear>; non-year pages
 // keep their plain slug.
 export function generateStaticParams() {
+  const yearNow = targetYear();
   return Object.keys(pages).map((key) => {
     if (hasYearSuffix(key)) {
       return { slug: yearSlug(baseSlug(key), yearNow) };
@@ -61,18 +65,22 @@ export function generateStaticParams() {
 // or null when the slug is already the current year.
 function maybeRedirect(slug) {
   if (hasYearSuffix(slug)) {
+    const yearNow = targetYear();
     const sy = slugYear(slug);
     const base = baseSlug(slug);
     const wanted = yearSlug(base, yearNow);
     if (sy !== yearNow && wanted !== slug) {
-      return `/${wanted}`;
+      // Trailing slash included (trailingSlash: true) so this is a single
+      // redirect hop instead of 307 -> 308 -> 200.
+      return `/${wanted}/`;
     }
   }
   return null;
 }
 
 export async function generateMetadata({ params }) {
-  const { slug } = params;
+  const { slug } = await params;
+  const yearNow = targetYear();
   const resolved = resolvePage(slug);
   if (!resolved) return { title: "Not found" };
   const page = resolved.page;
@@ -106,6 +114,7 @@ export async function generateMetadata({ params }) {
 }
 
 function buildSchemas(slug) {
+  const yearNow = targetYear();
   const resolved = resolvePage(slug);
   const meta = pageMeta(baseSlug(slug), yearNow);
   const title = meta
@@ -129,8 +138,9 @@ function buildSchemas(slug) {
   return { breadcrumb, webpage };
 }
 
-export default function DynamicPage({ params }) {
-  const { slug } = params;
+export default async function DynamicPage({ params }) {
+  const { slug } = await params;
+  const yearNow = targetYear();
   const redir = maybeRedirect(slug);
   if (redir) redirect(redir);
   const resolved = resolvePage(slug);
@@ -154,18 +164,19 @@ export default function DynamicPage({ params }) {
 
   return (
     <div id="page" className="site">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.webpage) }} />
+      <a className="skip-link screen-reader-text" href="#main">Skip to content</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.breadcrumb).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas.webpage).replace(/</g, "\\u003c") }} />
       {faqSchema ? (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
       ) : null}
-      <Header />
+      <Header year={yearNow} />
       <div id="content" className="site-content">
         <main id="main" className="site-main">
           <div dangerouslySetInnerHTML={{ __html: fullHtml }} />
         </main>
       </div>
-      <Footer />
+      <Footer year={yearNow} />
       <CountdownClientSync />
       {slug === "how-many-days-until-christmas-break-for-school" ? (
         <SchoolBreakInit />
@@ -175,7 +186,7 @@ export default function DynamicPage({ params }) {
   );
 }
 
-function Footer() {
+function Footer({ year }) {
   return (
     <footer id="colophon" className="site-footer">
       <div className="footer-links">
@@ -187,7 +198,7 @@ function Footer() {
         <span className="footer-sep">·</span>
         <a href="/terms-and-conditions/">Terms &amp; Conditions</a>
       </div>
-      <div className="footer-copy">© 2026 How many days until christmas. All rights reserved.</div>
+      <div className="footer-copy">© {year} How many days until christmas. All rights reserved.</div>
     </footer>
   );
 }

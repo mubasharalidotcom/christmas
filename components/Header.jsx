@@ -2,8 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { targetYear } from "@/lib/slug-utils";
 
-export default function Header({ year = 2026 }) {
+// `year` is passed by every caller ([slug] pages, homepage, tools). The
+// targetYear() default is a render-time safety net so the dropdown links can
+// never point at a stale year after the December rollover.
+export default function Header({ year = targetYear() }) {
   const pathname = usePathname() || "";
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -54,16 +58,24 @@ export default function Header({ year = 2026 }) {
     pathname.includes("dates");
 
   const countdownLinks = [
+    // Head-term page first: the brand hub's primary destination since the
+    // 2026-09-15 architecture shift.
+    { href: "/how-many-days-until-christmas/", label: "Days Countdown (Live)", icon: "🎄" },
     { href: `/how-many-sleeps-until-christmas-${year}/`, label: "Sleeps Countdown", icon: "😴" },
     { href: `/how-many-weeks-until-christmas-${year}/`, label: "Weeks Countdown", icon: "📅" },
     { href: `/how-many-hours-until-christmas-${year}/`, label: "Hours Countdown", icon: "⏰" },
     { href: `/how-many-minutes-until-christmas-${year}/`, label: "Minutes Countdown", icon: "⏱️" },
     { href: `/how-many-seconds-until-christmas-${year}/`, label: "Seconds Countdown", icon: "⚡" },
     { href: `/how-many-mondays-until-christmas-${year}/`, label: "Mondays Until Christmas", icon: "💼" },
+    { href: `/how-many-tuesdays-until-christmas-${year}/`, label: "Tuesdays Until Christmas", icon: "🚀" },
+    { href: `/how-many-wednesdays-until-christmas-${year}/`, label: "Wednesdays Until Christmas", icon: "⛰️" },
+    { href: `/how-many-thursdays-until-christmas-${year}/`, label: "Thursdays Until Christmas", icon: "🦃" },
     { href: `/how-many-fridays-until-christmas-${year}/`, label: "Fridays Until Christmas", icon: "🎉" },
     { href: `/how-many-weekends-until-christmas-${year}/`, label: "Weekends Countdown", icon: "🏖️" },
     { href: `/how-many-months-until-christmas-${year}/`, label: "Months Countdown", icon: "🗓️" },
     { href: `/how-many-days-until-christmas-eve-${year}/`, label: "Christmas Eve Countdown", icon: "🎅" },
+    { href: "/how-many-days-until-new-years/", label: "New Years Countdown", icon: "🎆" },
+    { href: "/how-many-weeks-in-a-year/", label: "Weeks in a Year", icon: "📐" },
     { href: "/dates/", label: "Key Holiday Dates Calendar", icon: "📆" },
   ];
 
@@ -123,7 +135,6 @@ export default function Header({ year = 2026 }) {
                 }`}
                 onClick={toggleDropdown}
                 aria-expanded={dropdownOpen}
-                aria-haspopup="true"
               >
                 <span>Countdown</span>
                 <svg
@@ -142,12 +153,12 @@ export default function Header({ year = 2026 }) {
                 </svg>
               </button>
 
-              <ul className={`sub-menu ${dropdownOpen ? "is-visible" : ""}`} role="menu">
+              <ul className={`sub-menu ${dropdownOpen ? "is-visible" : ""}`}>
                 {countdownLinks.map((item) => {
                   const isActive = pathname === item.href || pathname === item.href.replace(/\/$/, "");
                   return (
-                    <li key={item.href} className={`menu-item ${isActive ? "current-menu-item" : ""}`} role="none">
-                      <a href={item.href} role="menuitem" onClick={() => { setMobileMenuOpen(false); setDropdownOpen(false); }}>
+                    <li key={item.href} className={`menu-item ${isActive ? "current-menu-item" : ""}`}>
+                      <a href={item.href} onClick={() => { setMobileMenuOpen(false); setDropdownOpen(false); }}>
                         <span className="nav-item-icon">{item.icon}</span>
                         <span className="nav-item-text">{item.label}</span>
                       </a>
