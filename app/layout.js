@@ -133,12 +133,14 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-0C44K2BZTY');
           `}
         </Script>
-        {/* Google AdSense — auto ads (all pages) */}
-        <Script
+        {/* Google AdSense — auto ads (all pages). Plain server-rendered tag
+            (not next/script): AdSense site verification reads the static
+            HTML head and needs the actual script tag there. */}
+        <meta name="google-adsense-account" content="ca-pub-4409614983835254" />
+        <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4409614983835254"
           crossOrigin="anonymous"
-          strategy="afterInteractive"
         />
       </head>
       <body className="ccp-sitewide-background">
