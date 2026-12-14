@@ -39,13 +39,14 @@ export default function ConsentBanner() {
       localStorage.setItem(STORAGE_KEY, choice);
     } catch (e) {}
 
-    // Google Consent Mode v2 — this site only uses analytics storage.
+    // Google Consent Mode v2 — analytics (GA4) + advertising (AdSense).
     if (typeof window.gtag === "function") {
+      const value = choice === "granted" ? "granted" : "denied";
       window.gtag("consent", "update", {
-        analytics_storage: choice === "granted" ? "granted" : "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
+        analytics_storage: value,
+        ad_storage: value,
+        ad_user_data: value,
+        ad_personalization: value,
       });
     }
 
@@ -80,8 +81,8 @@ export default function ConsentBanner() {
         id="ccp-consent-text"
         style={{ margin: "0 0 0.85rem", fontSize: "0.88rem", lineHeight: 1.55, color: "rgba(255,255,255,0.88)" }}
       >
-        🍪 We use Google Analytics cookies to understand how visitors use this site, so we can keep
-        improving the countdown tools. No advertising cookies are used. See our{" "}
+        🍪 We use Google Analytics cookies to understand how visitors use this site, and Google
+        AdSense advertising cookies to show ads that keep the countdown tools free. See our{" "}
         <a href="/privacy-policy/" style={{ color: "#D9B968" }}>Privacy Policy</a>.
       </p>
       <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", justifyContent: "flex-end" }}>

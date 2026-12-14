@@ -110,9 +110,9 @@ export default function RootLayout({ children }) {
                 } catch (e) {}
                 gtag("consent", "default", {
                   analytics_storage: consent,
-                  ad_storage: "denied",
-                  ad_user_data: "denied",
-                  ad_personalization: "denied",
+                  ad_storage: consent,
+                  ad_user_data: consent,
+                  ad_personalization: consent,
                   wait_for_update: 500
                 });
               })();
@@ -133,6 +133,13 @@ export default function RootLayout({ children }) {
             gtag('config', 'G-0C44K2BZTY');
           `}
         </Script>
+        {/* Google AdSense — auto ads (all pages) */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4409614983835254"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
       </head>
       <body className="ccp-sitewide-background">
         <script
